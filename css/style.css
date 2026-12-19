@@ -449,3 +449,155 @@ footer {
     box-shadow: 0 0 12px #c9a45c50;
     background: #321b40;
 }
+
+/* ==================================
+   ANIMATIONS ET EFFETS SONORES
+   ================================== */
+
+/* Bouton sonore */
+
+#sound-button {
+    position: fixed;
+    top: 15px;
+    right: 67px;
+    z-index: 1000;
+
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    font-size: 23px;
+    background: #1b151f;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    border-radius: 4px;
+}
+
+#sound-button:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px #c9a45c50;
+}
+
+/* Animation plein écran */
+
+#effect-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: radial-gradient(
+        ellipse at center,
+        #321c40f5,
+        #100d13fa 75%
+    );
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    text-align: center;
+    padding: 30px;
+
+    pointer-events: none;
+}
+
+#effect-overlay.visible {
+    display: flex;
+    animation: imperial-reveal 2.8s both;
+}
+
+.effect-symbol {
+    color: var(--gold-light);
+    font-size: 90px;
+    text-shadow: 0 0 35px var(--gold);
+}
+
+.effect-title {
+    font-size: clamp(24px, 4vw, 55px);
+    letter-spacing: 6px;
+    color: var(--gold-light);
+    text-shadow: 0 0 25px var(--gold);
+    margin: 20px 0;
+}
+
+.effect-line {
+    width: 60%;
+    max-width: 700px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+.effect-message {
+    color: var(--text);
+    font-style: italic;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+@keyframes imperial-reveal {
+
+    0% {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+
+    15%, 75% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Réponse incorrecte */
+
+form.shake {
+    animation: answer-shake 0.4s ease;
+}
+
+form.shake input {
+    border-color: var(--error);
+    box-shadow: 0 0 12px #d78a8a50;
+}
+
+@keyframes answer-shake {
+
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    20%, 60% {
+        transform: translateX(-6px);
+    }
+
+    40%, 80% {
+        transform: translateX(6px);
+    }
+}
+
+/* Accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #effect-overlay.visible {
+        animation: none;
+    }
+
+    form.shake {
+        animation: none;
+    }
+
+    .cursed-crown,
+    .crown-gem.restored {
+        animation: none !important;
+    }
+}

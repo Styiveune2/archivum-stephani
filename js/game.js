@@ -232,14 +232,27 @@ function restoreGem(index) {
         return;
     }
 
+    if (state.gems[index]) {
+        return;
+    }
+
     state.gems[index] = true;
 
-    if (state.gems.every(Boolean)) {
+    const allRestored = state.gems.every(Boolean);
+
+    if (allRestored) {
         unlockSection("restauration");
     }
 
     GameStorage.save(state);
+
     updateInterface();
+
+    if (allRestored) {
+        Effects.show("complete");
+    } else {
+        Effects.show("gem");
+    }
 }
 
 function openSection(section) {
@@ -342,6 +355,7 @@ document.addEventListener("submit", event => {
             "ACCESSVS NEGATVS — Réponse incorrecte.";
 
         feedback.className = "error";
+        Effects.error(form);
 
         return;
     }
@@ -352,9 +366,11 @@ document.addEventListener("submit", event => {
 
     PUZZLES[id].unlock.forEach(unlockSection);
 
-    GameStorage.save(state);
+      GameStorage.save(state);
 
-    openSection(currentSection);
+      openSection(currentSection);
+
+      Effects.show("success");
 });
 
 function resetGame() {
