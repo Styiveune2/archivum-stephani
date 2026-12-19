@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Archivum Stephani</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/puzzles.js" defer></script>
+    <script src="js/game.js" defer></script>
+</head>
+
+<body>
+
+    <header class="imperial-header">
+        <div class="ornament">✦ ───── ✦ ───── ✦</div>
+
+        <p class="subtitle">ARCHIVES PRIVÉES</p>
+
+        <h1>ARCHIVVM STEPHANI</h1>
+
+        <p class="motto">Per saecula, ad salutem.</p>
+    </header>
+
+    <main class="layout">
+
+        <aside class="sidebar">
+
+            <h2>Index Archivorum</h2>
+
+            <nav id="archive-menu">
+                <button data-section="home">
+                    Accueil
+                </button>
+
+                <button data-section="journal">
+                    I — Journal de recherches
+                </button>
+
+                <button data-section="archives">
+                    II — Archives impériales
+                </button>
+
+                <button data-section="conseil">
+                    III — Conseil des Quatre
+                </button>
+
+                <button data-section="fragments">
+                    IV — Fragments mémoriels
+                </button>
+
+                <button data-section="restauration">
+                    V — Restauration de la Couronne
+                </button>
+            </nav>
+
+            <div class="soul-status">
+
+                <h3>Intégrité de l'âme</h3>
+
+                <div class="gems">
+                    <span class="gem" data-gem="0">◆</span>
+                    <span class="gem" data-gem="1">◆</span>
+                    <span class="gem" data-gem="2">◆</span>
+                    <span class="gem" data-gem="3">◆</span>
+                </div>
+
+                <p id="gem-counter">
+                    0 / 4 fragments restaurés
+                </p>
+
+            </div>
+
+        </aside>
+
+        <section id="main-content" class="content-panel">
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SUB SIGILLO STEPHANI · MMXXVI</p>
+        <p>Quête de la Couronne Maudite</p>
+    </footer>
+
+</body>
+</html>

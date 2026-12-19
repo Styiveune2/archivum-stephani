@@ -1,0 +1,371 @@
+
+let state = GameStorage.load();
+let currentSection = "home";
+
+const content = document.getElementById("main-content");
+
+const SECTIONS = {
+
+    home: () => `
+        <h2>Salvete, viatores.</h2>
+
+        <p class="muted">XXII Decembris MMXXVI</p>
+
+        <p>
+            Bienvenue dans les archives privées de Stéphanos.
+        </p>
+
+        <p>
+            Si vous consultez ces archives, c'est que les
+            craintes de notre maître étaient fondées.
+        </p>
+
+        <p>
+            Ses recherches constituent désormais votre
+            seul espoir de comprendre le mal qui l'afflige.
+        </p>
+
+        <p>
+            Certaines archives demeurent scellées.
+            Il vous appartient de découvrir les secrets
+            permettant leur ouverture.
+        </p>
+
+        <p>
+            Conservez précieusement tous les documents
+            et indices que vous découvrirez.
+        </p>
+
+        <button data-open="journal">
+            Commencer les recherches
+        </button>
+    `,
+
+    journal: () => `
+        <h2>Journal de recherches</h2>
+
+        <p class="muted">
+            Dossier I — De origine maledictionis
+        </p>
+
+        <p>
+            Le journal manuscrit de Stéphanos contient
+            les informations nécessaires à l'ouverture
+            de ce dossier.
+        </p>
+
+        ${renderPuzzle("justinien")}
+    `,
+
+    archives: () => `
+        <h2>Archives impériales</h2>
+
+        <article class="document">
+
+            <h3>DÉCRET IMPÉRIAL</h3>
+
+            <p class="document-date">
+                Constantinople — Anno Domini 685
+            </p>
+
+            <p>
+                Nous, Justinien, fidèle en Dieu,
+                empereur et autocrate des Romains,
+                ordonnons que soient réunis auprès
+                de notre personne les quatre plus
+                éminents dépositaires des sciences
+                mystiques de l'Empire.
+            </p>
+
+            <p>
+                Qu'ils confectionnent une relique dont
+                la puissance surpassera celle des armes
+                et des armées.
+            </p>
+
+            <p>
+                Qu'elle revête la forme d'une couronne,
+                symbole de notre autorité et de notre destinée.
+            </p>
+
+            <p>
+                <strong>
+                    Que son pouvoir appartienne à l'Empereur seul.
+                </strong>
+            </p>
+
+            <p><i>Justinien, Basileus des Romains.</i></p>
+
+        </article>
+
+        <p>
+            Une correspondance impériale complémentaire
+            a été dissimulée parmi les ouvrages historiques
+            de Stéphanos.
+        </p>
+
+        ${renderPuzzle("baudouin")}
+
+        ${state.solved.includes("baudouin") ? `
+            <article class="document">
+                <h3>Dernière note de Stéphanos</h3>
+                <p class="document-date">
+                    18 décembre 2026
+                </p>
+                <p>
+                    Tout concorde. La relique est arrivée
+                    dans le Hainaut après le sac de
+                    Constantinople.
+                </p>
+                <p>
+                    J'ai rassemblé les fragments des
+                    témoignages de ses créateurs.
+                </p>
+                <p>
+                    Ils reposent désormais là où dorment
+                    les paroles de Dieu.
+                </p>
+            </article>
+        ` : ""}
+    `,
+
+    conseil: () => `
+        <h2>Le Conseil des Quatre</h2>
+
+        <p>
+            Les archives du Conseil ont été retrouvées.
+        </p>
+
+        <p>
+            Poursuivez vos recherches dans les manuscrits
+            de Stéphanos.
+        </p>
+    `,
+
+    fragments: () => `
+        <h2>Fragments mémoriels</h2>
+
+        <p>
+            Les quatre fragments de l'âme attendent
+            leur restauration.
+        </p>
+    `,
+
+    restauration: () => `
+        <h2>Restauration de la Couronne</h2>
+
+        <p>
+            La Couronne ne pourra être restaurée
+            que lorsque les quatre fragments auront
+            été réunis.
+        </p>
+    `
+};
+
+function renderPuzzle(id) {
+
+    const puzzle = PUZZLES[id];
+
+    if (state.solved.includes(id)) {
+        return `
+            <div class="puzzle-box success">
+                <strong>ACCESSVS CONCESSVS</strong>
+                <p>${puzzle.success}</p>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="puzzle-box">
+
+            <h3>${puzzle.title}</h3>
+
+            <p>${puzzle.question}</p>
+
+            <form data-puzzle="${id}">
+
+                <input
+                    name="answer"
+                    type="text"
+                    placeholder="Inscrivez votre réponse..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Ouvrir les archives
+                </button>
+
+            </form>
+
+            <p id="feedback-${id}" aria-live="polite"></p>
+
+            <details>
+                <summary>Consulter les indices</summary>
+
+                ${puzzle.hints.map((hint, index) => `
+                    <details>
+                        <summary>Indice ${index + 1}</summary>
+                        <p>${hint}</p>
+                    </details>
+                `).join("")}
+
+            </details>
+
+        </div>
+    `;
+}
+
+function unlockSection(section) {
+
+    if (!state.unlocked.includes(section)) {
+        state.unlocked.push(section);
+    }
+
+    GameStorage.save(state);
+    updateInterface();
+}
+
+function restoreGem(index) {
+
+    if (!Number.isInteger(index) || index < 0 || index > 3) {
+        return;
+    }
+
+    state.gems[index] = true;
+
+    if (state.gems.every(Boolean)) {
+        unlockSection("restauration");
+    }
+
+    GameStorage.save(state);
+    updateInterface();
+}
+
+function openSection(section) {
+
+    if (!state.unlocked.includes(section)) {
+        return;
+    }
+
+    if (!Object.hasOwn(SECTIONS, section)) {
+        return;
+    }
+
+    currentSection = section;
+
+    content.innerHTML = SECTIONS[section]();
+
+    updateInterface();
+}
+
+function updateInterface() {
+
+    document.querySelectorAll("[data-section]")
+        .forEach(button => {
+
+            const section = button.dataset.section;
+
+            const unlocked =
+                state.unlocked.includes(section);
+
+            if (!button.dataset.originalLabel) {
+                button.dataset.originalLabel =
+                    button.textContent.trim();
+            }
+
+            button.disabled = !unlocked;
+
+            button.textContent =
+                button.dataset.originalLabel +
+                (unlocked ? "" : " 🔒");
+
+            button.classList.toggle(
+                "active",
+                section === currentSection
+            );
+        });
+
+    document.querySelectorAll("[data-gem]")
+        .forEach(gem => {
+
+            const index = Number(gem.dataset.gem);
+
+            gem.classList.toggle(
+                "restored",
+                state.gems[index]
+            );
+        });
+
+    const restored = state.gems.filter(Boolean).length;
+
+    document.getElementById("gem-counter").textContent =
+        `${restored} / 4 fragments restaurés`;
+}
+
+document.addEventListener("click", event => {
+
+    const navigation =
+        event.target.closest("[data-section]");
+
+    const shortcut =
+        event.target.closest("[data-open]");
+
+    if (navigation) {
+        openSection(navigation.dataset.section);
+    }
+
+    if (shortcut) {
+        openSection(shortcut.dataset.open);
+    }
+});
+
+document.addEventListener("submit", event => {
+
+    const form = event.target;
+
+    if (!form.matches("[data-puzzle]")) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const id = form.dataset.puzzle;
+    const answer = new FormData(form).get("answer");
+
+    const feedback =
+        document.getElementById(`feedback-${id}`);
+
+    if (!checkAnswer(id, answer)) {
+
+        feedback.textContent =
+            "ACCESSVS NEGATVS — Réponse incorrecte.";
+
+        feedback.className = "error";
+
+        return;
+    }
+
+    if (!state.solved.includes(id)) {
+        state.solved.push(id);
+    }
+
+    PUZZLES[id].unlock.forEach(unlockSection);
+
+    GameStorage.save(state);
+
+    openSection(currentSection);
+});
+
+function resetGame() {
+
+    if (!confirm("Réinitialiser toute la quête ?")) {
+        return;
+    }
+
+    state = GameStorage.reset();
+
+    openSection("home");
+}
+
+openSection("home");

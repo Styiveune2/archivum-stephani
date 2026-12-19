@@ -1,0 +1,75 @@
+
+const PUZZLES = {
+
+    justinien: {
+        title: "De origine maledictionis",
+
+        question:
+            "Identifiez le souverain à l'origine de la Couronne.",
+
+        answers: [
+            "Justinien II",
+            "Justinien 2",
+            "Justinian II",
+            "Justinian 2",
+            "Justinien II Rhinotmète"
+        ],
+
+        success:
+            "Identité confirmée. Les archives impériales sont désormais accessibles.",
+
+        unlock: ["archives"],
+
+        hints: [
+            "Cet empereur régna à deux reprises.",
+            "Il fut mutilé avant son exil.",
+            "Il était le fils de Constantin IV."
+        ]
+    },
+
+    baudouin: {
+        title: "De usurpatore latino",
+
+        question:
+            "Inscrivez les trois numéros de règne du souverain recherché, dans l'ordre indiqué par la correspondance.",
+
+        answers: [
+            "691",
+            "VI IX I"
+        ],
+
+        success:
+            "Identité confirmée. Baudouin VI de Hainaut, IX de Flandre et Ier de Constantinople.",
+
+        unlock: ["conseil"],
+
+        hints: [
+            "Il fut le premier empereur latin de Constantinople.",
+            "Il était également comte de Flandre.",
+            "Les trois nombres recherchés sont VI, IX et I."
+        ]
+    }
+};
+
+function normalizeAnswer(value) {
+    return String(value)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+}
+
+function checkAnswer(puzzleId, answer) {
+
+    const puzzle = PUZZLES[puzzleId];
+
+    if (!puzzle) {
+        return false;
+    }
+
+    return puzzle.answers.some(
+        accepted =>
+            normalizeAnswer(accepted) ===
+            normalizeAnswer(answer)
+    );
+}

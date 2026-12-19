@@ -1,0 +1,265 @@
+
+:root {
+    --background: #100d13;
+    --panel: #1b151f;
+    --purple: #321b40;
+    --gold: #c9a45c;
+    --gold-light: #ead09a;
+    --text: #e8dfd0;
+    --muted: #9c909e;
+    --border: #59452e;
+    --success: #8dbb86;
+    --error: #d78a8a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #302039 0%,
+            var(--background) 65%
+        );
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.imperial-header {
+    text-align: center;
+    padding: 45px 20px 35px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ornament {
+    color: var(--gold);
+    letter-spacing: 8px;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    margin-top: 25px;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    color: var(--gold-light);
+    margin: 15px 0;
+}
+
+h2, h3 {
+    color: var(--gold-light);
+    font-weight: normal;
+}
+
+.motto {
+    font-style: italic;
+    color: var(--muted);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 25px;
+    max-width: 1450px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.sidebar,
+.content-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px;
+    box-shadow: 0 5px 25px #0005;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-top: 0;
+    font-size: 23px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    background: var(--purple);
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #50305e;
+    border-color: var(--gold);
+}
+
+nav button {
+    text-align: left;
+}
+
+nav button.active {
+    border-color: var(--gold);
+    background: #3c2845;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.soul-status {
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+.gems {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.gem {
+    font-size: 32px;
+    color: #48404b;
+    transition: 0.6s;
+}
+
+.gem.restored {
+    color: var(--gem-color);
+    text-shadow: 0 0 18px var(--gem-color);
+}
+
+.gem[data-gem="0"] {
+    --gem-color: #e9b63c;
+}
+
+.gem[data-gem="1"] {
+    --gem-color: #ae72df;
+}
+
+.gem[data-gem="2"] {
+    --gem-color: #e88eae;
+}
+
+.gem[data-gem="3"] {
+    --gem-color: #548bea;
+}
+
+#gem-counter {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.content-panel {
+    min-height: 490px;
+    padding: 45px;
+    line-height: 1.8;
+}
+
+.content-panel h2 {
+    font-size: 30px;
+    margin-top: 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+}
+
+.content-panel p {
+    max-width: 850px;
+}
+
+.document {
+    background: #e9dbb9;
+    color: #30251b;
+    padding: 30px;
+    margin: 25px 0;
+    border: 4px double #967a46;
+    line-height: 1.8;
+}
+
+.document h3 {
+    color: #5a253a;
+    text-align: center;
+}
+
+.document-date {
+    text-align: center;
+    font-style: italic;
+}
+
+.puzzle-box {
+    border: 1px solid var(--border);
+    padding: 25px;
+    margin-top: 25px;
+    background: #130f17;
+}
+
+input {
+    width: 100%;
+    max-width: 500px;
+    padding: 13px;
+    margin: 10px 0;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 17px;
+}
+
+input:focus {
+    outline: 1px solid var(--gold);
+}
+
+.success {
+    color: var(--success);
+}
+
+.error {
+    color: var(--error);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+        padding: 0 12px;
+    }
+
+    .content-panel {
+        padding: 22px;
+    }
+
+    .imperial-header {
+        padding: 25px 15px;
+    }
+}
