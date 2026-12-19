@@ -1,12 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Archivum Stephani</title>
 
+    <link rel="icon" type="image/png" href="assets/sceaux/armoiries.png">
     <link rel="stylesheet" href="css/style.css">
 
     <script src="js/storage.js" defer></script>
@@ -16,23 +18,44 @@
 
 <body>
 
+    <button id="fullscreen-button"
+        title="Activer le plein écran"
+        aria-label="Activer le plein écran">
+    ⛶
+</button>
+
+    <!-- EN-TÊTE IMPÉRIAL -->
+
     <header class="imperial-header">
-        <div class="ornament">✦ ───── ✦ ───── ✦</div>
+
+        <img
+            src="assets/sceaux/armoiries.png"
+            alt="Armoiries de Stéphanos"
+            class="imperial-arms"
+        >
 
         <p class="subtitle">ARCHIVES PRIVÉES</p>
 
         <h1>ARCHIVVM STEPHANI</h1>
 
         <p class="motto">Per saecula, ad salutem.</p>
+
+        <div class="ornament">────── ✦ ──────</div>
+
     </header>
 
+    <!-- INTERFACE PRINCIPALE -->
+
     <main class="layout">
+
+        <!-- MENU LATÉRAL -->
 
         <aside class="sidebar">
 
             <h2>Index Archivorum</h2>
 
             <nav id="archive-menu">
+
                 <button data-section="home">
                     Accueil
                 </button>
@@ -56,18 +79,141 @@
                 <button data-section="restauration">
                     V — Restauration de la Couronne
                 </button>
+
             </nav>
+
+            <!-- INTÉGRITÉ DE L'ÂME -->
 
             <div class="soul-status">
 
                 <h3>Intégrité de l'âme</h3>
 
-                <div class="gems">
-                    <span class="gem" data-gem="0">◆</span>
-                    <span class="gem" data-gem="1">◆</span>
-                    <span class="gem" data-gem="2">◆</span>
-                    <span class="gem" data-gem="3">◆</span>
-                </div>
+                
+<div class="crown-container">
+
+    <p class="crown-title">CORONA MALEDICTA</p>
+
+    <svg
+        class="cursed-crown"
+        viewBox="0 0 320 210"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Couronne maudite et ses quatre gemmes"
+    >
+
+        <defs>
+            <linearGradient id="crown-gold"
+                x1="0%" y1="0%" x2="20%" y2="100%">
+
+                <stop offset="0%" stop-color="#f4d99a"/>
+                <stop offset="45%" stop-color="#c39b4e"/>
+                <stop offset="100%" stop-color="#795326"/>
+
+            </linearGradient>
+        </defs>
+
+        <!-- Structure dorée de la Couronne -->
+
+        <path
+            d="M47 148 L29 58 L91 96 L160 35 L229 96 L291 58 L273 148Z"
+            fill="url(#crown-gold)"
+            stroke="#e8ce91"
+            stroke-width="2"
+        />
+
+        <!-- Intérieur pourpre -->
+
+        <path
+            d="M57 137 L44 80 L93 114 L160 54 L227 114 L276 80 L263 137Z"
+            fill="#38233e"
+            stroke="#99763b"
+            stroke-width="2"
+        />
+
+        <!-- Croix impériale -->
+
+        <path
+            d="M160 35 V8 M149 19 H171"
+            stroke="#d7b363"
+            stroke-width="6"
+        />
+
+        <!-- Ornements -->
+
+        <circle cx="29" cy="58" r="6" fill="#eed59a"/>
+        <circle cx="291" cy="58" r="6" fill="#eed59a"/>
+
+        <path
+            d="M91 115 l-8 12 8 12 8 -12Z"
+            fill="#c6a05a"
+            stroke="#e9cf95"
+        />
+
+        <path
+            d="M160 115 l-8 12 8 12 8 -12Z"
+            fill="#c6a05a"
+            stroke="#e9cf95"
+        />
+
+        <path
+            d="M229 115 l-8 12 8 12 8 -12Z"
+            fill="#c6a05a"
+            stroke="#e9cf95"
+        />
+
+        <!-- Bandeau inférieur -->
+
+        <rect
+            x="47" y="145"
+            width="226" height="43"
+            rx="3"
+            fill="url(#crown-gold)"
+            stroke="#ead19a"
+            stroke-width="2"
+        />
+
+        <path
+            d="M50 150 H270 M50 183 H270"
+            stroke="#f1dba5"
+            stroke-width="1.5"
+        />
+
+        <!-- Fragment I -->
+
+        <path
+            class="gem crown-gem"
+            data-gem="0"
+            d="M77 152 L90 166 L77 180 L64 166Z"
+        />
+
+        <!-- Fragment II -->
+
+        <path
+            class="gem crown-gem"
+            data-gem="1"
+            d="M132 152 L145 166 L132 180 L119 166Z"
+        />
+
+        <!-- Fragment III -->
+
+        <path
+            class="gem crown-gem"
+            data-gem="2"
+            d="M188 152 L201 166 L188 180 L175 166Z"
+        />
+
+        <!-- Fragment IV -->
+
+        <path
+            class="gem crown-gem"
+            data-gem="3"
+            d="M243 152 L256 166 L243 180 L230 166Z"
+        />
+
+    </svg>
+
+</div>
+
 
                 <p id="gem-counter">
                     0 / 4 fragments restaurés
@@ -77,15 +223,23 @@
 
         </aside>
 
+        <!-- CONTENU DYNAMIQUE DES ARCHIVES -->
+
         <section id="main-content" class="content-panel">
         </section>
 
     </main>
 
+    <!-- PIED DE PAGE -->
+
     <footer>
+
         <p>SUB SIGILLO STEPHANI · MMXXVI</p>
+
         <p>Quête de la Couronne Maudite</p>
+
     </footer>
 
 </body>
+
 </html>

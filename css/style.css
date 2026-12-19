@@ -263,3 +263,189 @@ footer {
         padding: 25px 15px;
     }
 }
+
+/* VERSION 0.2 — EN-TÊTE IMPÉRIAL */
+
+.imperial-header {
+    padding: 18px 20px 20px;
+    background: radial-gradient(
+        ellipse at center,
+        #321c40 0%,
+        #100d13 80%
+    );
+}
+
+.imperial-arms {
+    display: block;
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    filter: drop-shadow(0 0 12px #c9a45c40);
+}
+
+.imperial-header .subtitle {
+    margin: 8px 0;
+    font-size: 10px;
+    letter-spacing: 6px;
+}
+
+.imperial-header h1 {
+    margin: 8px 0;
+    font-size: clamp(26px, 3.5vw, 46px);
+}
+
+.imperial-header .motto {
+    margin: 8px 0;
+}
+
+.imperial-header .ornament {
+    margin-top: 12px;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.layout {
+    margin-top: 22px;
+}
+
+/* ==================================
+   VERSION 0.2 — COURONNE MAUDITE
+   ================================== */
+
+.crown-container {
+    text-align: center;
+    margin: 15px 0 5px;
+}
+
+.crown-title {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.cursed-crown {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto;
+
+    filter: drop-shadow(0 5px 8px #0008);
+    transition: filter 1.5s ease;
+}
+
+/* Gemmes privées de leur essence */
+
+.crown-gem {
+    fill: #211c25;
+    stroke: #695330;
+    stroke-width: 2;
+
+    transition:
+        fill 1.2s ease,
+        stroke 1.2s ease,
+        filter 1.2s ease;
+}
+
+/* Gemmes restaurées */
+
+.crown-gem.restored {
+    fill: var(--gem-color);
+    stroke: #f8e6ba;
+
+    filter: drop-shadow(
+        0 0 7px var(--gem-color)
+    );
+
+    animation: gem-awakening 1.8s ease-out;
+}
+
+/* Couleurs des quatre fragments */
+
+.crown-gem[data-gem="0"] {
+    --gem-color: #e9b63c;
+}
+
+.crown-gem[data-gem="1"] {
+    --gem-color: #ae72df;
+}
+
+.crown-gem[data-gem="2"] {
+    --gem-color: #e88eae;
+}
+
+.crown-gem[data-gem="3"] {
+    --gem-color: #548bea;
+}
+
+/* Animation de restauration */
+
+@keyframes gem-awakening {
+    0% {
+        filter: drop-shadow(0 0 0 transparent);
+    }
+
+    40% {
+        filter: drop-shadow(
+            0 0 18px var(--gem-color)
+        );
+    }
+
+    100% {
+        filter: drop-shadow(
+            0 0 7px var(--gem-color)
+        );
+    }
+}
+
+/* Couronne entièrement restaurée */
+
+.cursed-crown:has(
+    .crown-gem[data-gem="0"].restored
+):has(
+    .crown-gem[data-gem="1"].restored
+):has(
+    .crown-gem[data-gem="2"].restored
+):has(
+    .crown-gem[data-gem="3"].restored
+) {
+    animation: crown-glory 3s ease-in-out infinite;
+}
+
+@keyframes crown-glory {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #c9a45c);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 22px #ead09a);
+    }
+}
+/* MODE PLEIN ÉCRAN */
+
+#fullscreen-button {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    font-size: 25px;
+    background: #1b151f;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    border-radius: 4px;
+
+    transition: all 0.3s ease;
+}
+
+#fullscreen-button:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px #c9a45c50;
+    background: #321b40;
+}

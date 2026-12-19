@@ -369,3 +369,30 @@ function resetGame() {
 }
 
 openSection("home");
+// ==================================
+// MODE PLEIN ÉCRAN
+// ==================================
+
+const fullscreenButton =
+    document.getElementById("fullscreen-button");
+
+fullscreenButton.addEventListener("click", async () => {
+    try {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {
+        console.error("Plein écran indisponible :", error);
+    }
+});
+
+document.addEventListener("fullscreenchange", () => {
+    const label = document.fullscreenElement
+        ? "Quitter le plein écran"
+        : "Activer le plein écran";
+
+    fullscreenButton.title = label;
+    fullscreenButton.setAttribute("aria-label", label);
+});
