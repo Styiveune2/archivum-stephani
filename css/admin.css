@@ -1,0 +1,345 @@
+/* =========================================
+   MAGISTER LVDI
+   Interface du maître du jeu
+   ========================================= */
+
+#magister-panel {
+
+    width: min(760px, 92vw);
+    max-height: 85vh;
+
+    overflow: auto;
+
+    padding: 28px;
+
+    background: var(--panel);
+    color: var(--text);
+
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+
+    box-shadow:
+        0 0 35px #000b,
+        0 0 70px #321b4044;
+
+    font-family: inherit;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--panel);
+
+}
+
+
+/* Arrière-plan */
+
+#magister-panel::backdrop {
+
+    background: rgba(16, 13, 19, 0.92);
+
+    backdrop-filter: blur(5px);
+
+}
+
+
+/* En-tête */
+
+#magister-panel header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+}
+
+#magister-panel h2 {
+
+    margin: 0;
+
+    color: var(--gold-light);
+
+    font-size: 26px;
+
+    letter-spacing: 3px;
+
+}
+
+#magister-panel h3 {
+
+    margin-top: 28px;
+    margin-bottom: 12px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid var(--border);
+
+    color: var(--gold);
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* Statistiques */
+
+#magister-panel .admin-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin: 24px 0;
+
+}
+
+#magister-panel .admin-stats > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 15px 8px;
+
+    border: 1px solid var(--border);
+
+    background: var(--background);
+
+}
+
+#magister-panel .admin-stats strong {
+
+    color: var(--gold-light);
+
+    font-size: 28px;
+
+}
+
+#magister-panel .admin-stats span {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* Lignes de gestion */
+
+#magister-panel .admin-row {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #59452e55;
+
+}
+
+#magister-panel small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+}
+
+
+/* Gemmes */
+
+#magister-panel .admin-gem-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+#magister-panel .admin-gem {
+
+    font-size: 28px;
+
+}
+
+#magister-panel .admin-gem-0 {
+
+    color: #e9b63c;
+
+    text-shadow: 0 0 12px #e9b63c66;
+
+}
+
+#magister-panel .admin-gem-1 {
+
+    color: #ae72df;
+
+    text-shadow: 0 0 12px #ae72df66;
+
+}
+
+#magister-panel .admin-gem-2 {
+
+    color: #e88eae;
+
+    text-shadow: 0 0 12px #e88eae66;
+
+}
+
+#magister-panel .admin-gem-3 {
+
+    color: #548bea;
+
+    text-shadow: 0 0 12px #548bea66;
+
+}
+
+
+/* Boutons */
+
+#magister-panel button {
+
+    padding: 8px 12px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    background: var(--background);
+
+    color: var(--gold-light);
+
+    border: 1px solid var(--border);
+
+    border-radius: 3px;
+
+    transition: 0.2s;
+
+}
+
+#magister-panel button:hover:not(:disabled) {
+
+    background: var(--purple);
+
+    border-color: var(--gold);
+
+}
+
+#magister-panel button:disabled {
+
+    opacity: 0.45;
+
+    cursor: default;
+
+}
+
+#magister-panel .admin-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+
+/* Malédiction */
+
+#magister-panel .admin-curse-status {
+
+    color: #ae72df;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* Réinitialisation */
+
+#magister-panel button[data-admin="reset"] {
+
+    border-color: var(--error);
+
+    color: var(--error);
+
+}
+
+#magister-panel button[data-admin="reset"]:hover {
+
+    background: #451b25;
+
+}
+
+
+/* Pied de page */
+
+#magister-panel .admin-footer {
+
+    margin-top: 30px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 600px) {
+
+    #magister-panel {
+
+        padding: 15px;
+
+    }
+
+    #magister-panel h2 {
+
+        font-size: 19px;
+
+    }
+
+    #magister-panel .admin-stats strong {
+
+        font-size: 22px;
+
+    }
+
+    #magister-panel .admin-row {
+
+        gap: 8px;
+
+        font-size: 13px;
+
+    }
+
+}

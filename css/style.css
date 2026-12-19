@@ -601,3 +601,112 @@ form.shake input {
         animation: none !important;
     }
 }
+
+/* ==================================
+   MANIFESTATIONS DE LA MALEDICTION
+   ================================== */
+
+#curse-overlay {
+
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    text-align: center;
+
+    --curse-intensity: 1;
+}
+
+/* Pulsation violette */
+
+#curse-overlay.pulse {
+
+    box-shadow: inset 0 0 150px 50px #742aa9;
+
+    animation: curse-pulse 4s ease-in-out both;
+}
+
+@keyframes curse-pulse {
+
+    0%, 100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: var(--curse-intensity);
+    }
+}
+
+/* Assombrissement */
+
+#curse-overlay.darkness {
+
+    background: #08050b;
+
+    animation: curse-darkness 4s ease-in-out both;
+}
+
+@keyframes curse-darkness {
+
+    0%, 100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: calc(0.65 * var(--curse-intensity));
+    }
+}
+
+/* Murmures de la Couronne */
+
+#curse-overlay.whisper {
+
+    background: radial-gradient(
+        ellipse at center,
+        #211029ee,
+        transparent 80%
+    );
+
+    color: #c4a0df;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(20px, 4vw, 45px);
+
+    font-style: italic;
+
+    letter-spacing: 5px;
+
+    text-shadow: 0 0 25px #ae72df;
+
+    animation: curse-whisper 4s ease-in-out both;
+}
+
+@keyframes curse-whisper {
+
+    0%, 100% {
+        opacity: 0;
+    }
+
+    30%, 65% {
+        opacity: var(--curse-intensity);
+    }
+}
+
+/* Accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #curse-overlay {
+        display: none !important;
+    }
+}

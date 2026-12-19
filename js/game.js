@@ -253,6 +253,8 @@ function restoreGem(index) {
     } else {
         Effects.show("gem");
     }
+
+    Curse.refresh();
 }
 
 function openSection(section) {
@@ -382,6 +384,8 @@ function resetGame() {
     state = GameStorage.reset();
 
     openSection("home");
+
+    Curse.refresh();
 }
 
 openSection("home");
