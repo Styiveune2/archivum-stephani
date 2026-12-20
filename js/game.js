@@ -132,15 +132,62 @@ const SECTIONS = {
     conseil: () => `
         <h2>Le Conseil des Quatre</h2>
 
-        <p>
-            Les archives du Conseil ont été retrouvées.
+    <p class="muted">
+        Dossier III — De secreto quattuor
+    </p>
+
+    <img
+        src="assets/sceaux/conseil.png"
+        class="council-emblem"
+        alt="Sceau du Conseil des Quatre"
+    >
+
+    <article class="document">
+
+        <h3>ΣΥΜΒΟΥΛΙΟΝ ΤΩΝ ΤΕΣΣΑΡΩΝ</h3>
+
+        <p class="document-date">
+            Constantinople — Anno Domini 685
         </p>
 
         <p>
-            Poursuivez vos recherches dans les manuscrits
-            de Stéphanos.
+            Quatre hommes furent réunis sur ordre
+            de l'Empereur Justinien.
         </p>
-    `,
+
+        <p>
+            Quatre témoignages subsistent de leur œuvre.
+            Chacun renferme une part de leur secret.
+        </p>
+
+        <p>
+            Aucun de ces témoignages ne saurait,
+            à lui seul, révéler la vérité.
+        </p>
+
+        <blockquote class="council-inscription">
+            Que celui qui cherche notre secret écoute
+            d'abord celui qui prie, puis celui qui juge,
+            ensuite celui qui guérit,
+            et enfin celui qui façonne.
+        </blockquote>
+
+        <p>
+            Réunissez leurs quatre clefs.
+            Alors seulement les secrets de la Couronne
+            vous seront révélés.
+        </p>
+
+    </article>
+
+    ${renderPuzzle("conseil")}
+
+    ${state.solved.includes("conseil") ? `
+        <button data-open="fragments">
+            Accéder aux fragments mémoriels
+        </button>
+    ` : ""}
+`,
 
     fragments: () => `
         <h2>Fragments mémoriels</h2>

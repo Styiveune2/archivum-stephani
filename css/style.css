@@ -710,3 +710,27 @@ form.shake input {
         display: none !important;
     }
 }
+
+/* ========================================
+   CONSEIL DES QUATRE
+   ======================================== */
+.council-emblem {
+    display: block;
+    width: 190px;
+    max-width: 70%;
+    height: auto;
+    margin: 25px auto;
+    filter: drop-shadow(0 0 12px rgba(201, 164, 92, 0.2));
+}
+
+ .council-inscription {
+    margin: 25px 0;
+    padding: 18px 22px;
+    border-left: 3px solid #633746;
+    background: rgba(99, 55, 70, 0.07);
+    color: #633746;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.8;
+    text-align: center;
+}

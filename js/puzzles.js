@@ -48,7 +48,27 @@ const PUZZLES = {
             "Il était également comte de Flandre.",
             "Les trois nombres recherchés sont VI, IX et I."
         ]
-    }
+    },
+
+    conseil: {
+        title: "De secreto quattuor",
+
+        question: 
+            "Inscrivez la clef secrète du Conseil des Quatre.",
+
+        answers: ["3655"],
+
+        success: 
+            "Le secret du Conseil a été révélé. Les fragments mémoriels sont désormais accessibles.",
+
+        unlock: ["fragments"],
+
+        hints: [
+            "Chacun des quatre témoignages contient une clef.",
+            "Chaque clef correspond à un chiffre.",
+            "Respectez l'ordre des quatre membres indiqué dans les archives."
+    ]
+}
 };
 
 function normalizeAnswer(value) {
