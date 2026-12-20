@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Archivvm Dementiae</title>
+
+    <link rel="icon"
+          href="../../assets/sceaux/armoiries.png">
+
+    <link rel="stylesheet"
+          href="../../css/style.css">
+
+    <style>
+
+        body {
+            padding: 20px;
+        }
+
+        .secret-container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .secret-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .secret-header img {
+            width: 90px;
+        }
+
+        .meme-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .meme-gallery img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: contain;
+        }
+
+        .phrase {
+            padding: 15px;
+            border: 1px solid #59452e;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .phrase-number {
+            color: #c9a45c;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .secret-container input {
+            box-sizing: border-box;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .secret-container button {
+            width: 100%;
+        }
+
+        .secret-panel {
+            padding: 20px;
+            background: #1b151f;
+            border: 1px solid #59452e;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .secret-panel[hidden] {
+            display: none;
+        }
+
+        .jedi-question {
+            margin: 25px 0;
+        }
+
+        .letter {
+            font-size: 25px;
+            color: #c9a45c;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .destination {
+            text-align: center;
+            color: #ead09a;
+            font-size: 42px;
+            letter-spacing: 12px;
+        }
+
+        .success-text {
+            color: #8dbb86;
+        }
+
+        .error-text {
+            color: #d78a8a;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="secret-container">
+
+    <header class="secret-header">
+
+        <img src="../../assets/sceaux/armoiries.png"
+             alt="Sceau de Stéphanos">
+
+        <h1>ARCHIVVM DEMENTIAE</h1>
+
+        <p class="muted">
+            Archives classifiées
+        </p>
+
+        <p>
+            Niveau de danger intellectuel maximal.
+        </p>
+
+    </header>
+
+    <section id="pdf-section" class="secret-panel">
+
+        <h2>PDF 2k26 — Phrases de fous [abandonné deeeepuis mskn]</h2>
+
+        <div class="meme-gallery">
+
+            <img src="../../assets/memes/tasty-kid.jpg"
+                 alt="Tasty Kid">
+
+            <img src="../../assets/memes/burger-king.jpeg"
+                 alt="Burger King">
+
+            <img src="../../assets/memes/palm-beach-pete.jpeg"
+                 alt="Palm Beach Pete">
+
+        </div>
+
+        <p>
+            Douze phrases ont été retrouvées
+            dans les archives corrompues de Stéphanos.
+        </p>
+
+        <p>
+            Seulement quatre figurent réellement
+            dans le légendaire PDF.
+        </p>
+
+        <p>
+            Identifie-les et additionne leurs numéros.
+        </p>
+
+        <div id="phrases"></div>
+
+        <form id="pdf-form">
+
+            <input id="pdf-answer"
+                   type="number"
+                   placeholder="Code des archives"
+                   required>
+
+            <button type="submit">
+                Valider
+            </button>
+
+        </form>
+
+        <p id="pdf-feedback" aria-live="polite"></p>
+
+    </section>
+
+    <section id="jedi-section"
+             class="secret-panel"
+             hidden>
+
+        <h2>Archives de l'Ancienne République</h2>
+
+        <p><strong>HELLO THERE.</strong></p>
+
+        <p>
+            Les archives de l'Ordre ont été compromises.
+            Plusieurs identités ont été effacées.
+        </p>
+
+        <p>
+            Identifie les quatre personnages.
+            Chaque réponse révélera une lettre.
+        </p>
+
+        <div id="jedi-questions"></div>
+
+        <div id="destination-panel" hidden>
+
+            <h3>COORDONNÉES RETROUVÉES</h3>
+
+            <p class="destination">CAVE</p>
+
+            <p>
+                Une dernière archive t'y attend.
+            </p>
+
+            <p><i>May the Force be with you.</i></p>
+
+            <p>Yeah bro.</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* ========================================
+   PERSONNALISER LES PHRASES ICI
+   ======================================== */
+
+const phrases = [
+    "Allez bodycount on est déjà en novembre mais fait belek",
+    "et j'ai bousillé le cavu de Matthieu Meriot",
+    "Je suis le grand sapin, le cuck cosmique",
+    "Insulter la borne c'est périmé comme la vraie Borne",
+    "J'ai coupé la chaîne des Dupont avec un femboy mb",
+    "Le serrano est kasher Jonathan",
+    "Si Eisenkot gagne Yahu va reboot le H",
+    "Frr j'suis mort j'viens de croiser un gamin chinois sous coupe au bol",
+    "Dupont ça se voit c'est le Gros Monarque",
+    "La mort de King Von c'était mon 11 septembre",
+    "J'sais pas comment j'vais faire mais screen si il faut met dans le pdf ce que tu veux mais j'vais dire les termes si l'année prochaine peu importe le mois j'ai pas mon permis moto et ma R7 je suis la plus grosse SALOPE du monde",
+    "Palm Beach Pete il se présente aux municipales de Vendegies dinguerie"
+];
+
+const phrasesContainer =
+    document.getElementById("phrases");
+
+phrases.forEach((phrase, index) => {
+
+    const item = document.createElement("div");
+    item.className = "phrase";
+
+    const number = document.createElement("span");
+    number.className = "phrase-number";
+    number.textContent =
+        String(index + 1).padStart(2, "0") + " — ";
+
+    item.appendChild(number);
+    item.appendChild(document.createTextNode(phrase));
+
+    phrasesContainer.appendChild(item);
+});
+
+
+/* ========================================
+   VALIDATION DU PDF
+   ======================================== */
+
+const pdfForm =
+    document.getElementById("pdf-form");
+
+const pdfFeedback =
+    document.getElementById("pdf-feedback");
+
+const jediSection =
+    document.getElementById("jedi-section");
+
+function unlockJedi() {
+
+    jediSection.hidden = false;
+
+    pdfFeedback.textContent =
+        "ACCESSVS CONCESSVS — Archives Jedi accessibles.";
+
+    pdfFeedback.className = "success-text";
+
+    pdfForm.hidden = true;
+}
+
+pdfForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const answer = Number(
+        document.getElementById("pdf-answer").value
+    );
+
+    if (answer !== 26) {
+
+        pdfFeedback.textContent =
+            "ACCESSVS NEGATVS — Tasty kid.";
+
+        pdfFeedback.className = "error-text";
+
+        return;
+    }
+
+    localStorage.setItem("raphael-pdf", "true");
+
+    unlockJedi();
+
+    jediSection.scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+/* ========================================
+   ENIGMES STAR WARS
+   ======================================== */
+
+const jediPuzzles = [
+
+    {
+        question:
+            "L'ancien Jedi qui revint des guerres mandaloriennes sous le masque d'un Seigneur Sith.",
+
+        answers: ["revan", "darth revan"],
+
+        letter: "C"
+    },
+
+    {
+        question:
+            "Le Seigneur Sith dont la faim dévorait jusqu'à la Force elle-même.",
+
+        answers: ["nihilus", "darth nihilus"],
+
+        letter: "A"
+    },
+
+    {
+        question:
+            "Le Seigneur Sith de la Trahison, autrefois connu sous le nom de Kreia.",
+
+        answers: ["traya", "darth traya", "kreia"],
+
+        letter: "V"
+    },
+
+    {
+        question:
+            "L'Empereur Sith également connu sous les noms de Tenebrae et Valkorion.",
+
+        answers: ["vitiate", "tenebrae", "valkorion"],
+
+        letter: "E"
+    }
+
+];
+
+let solved = [false, false, false, false];
+
+try {
+
+    const saved = JSON.parse(
+        localStorage.getItem("raphael-jedi")
+    );
+
+    if (Array.isArray(saved) && saved.length === 4) {
+        solved = saved;
+    }
+
+} catch (error) {
+    console.error(error);
+}
+
+function normalize(value) {
+
+    return value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+}
+
+function renderJedi() {
+
+    const container =
+        document.getElementById("jedi-questions");
+
+    container.innerHTML = jediPuzzles.map((puzzle, index) => `
+
+        <div class="jedi-question">
+
+            <h3>Identité ${index + 1}</h3>
+
+            <p>${puzzle.question}</p>
+
+            ${solved[index] ? `
+
+                <p class="letter">
+                    ${puzzle.letter}
+                </p>
+
+            ` : `
+
+                <form data-jedi="${index}">
+
+                    <input name="answer"
+                           type="text"
+                           autocomplete="off"
+                           placeholder="Identité recherchée"
+                           required>
+
+                    <button type="submit">
+                        Identifier
+                    </button>
+
+                </form>
+
+                <p id="jedi-feedback-${index}"
+                   aria-live="polite"></p>
+
+            `}
+
+        </div>
+
+    `).join("");
+
+    document.getElementById(
+        "destination-panel"
+    ).hidden = !solved.every(Boolean);
+
+}
+
+document.addEventListener("submit", event => {
+
+    const form = event.target;
+
+    if (!form.matches("[data-jedi]")) return;
+
+    event.preventDefault();
+
+    const index = Number(form.dataset.jedi);
+
+    const answer = normalize(
+        new FormData(form).get("answer")
+    );
+
+    const puzzle = jediPuzzles[index];
+
+    const correct = puzzle.answers.some(
+        accepted => normalize(accepted) === answer
+    );
+
+    if (!correct) {
+
+        const feedback = document.getElementById(
+            `jedi-feedback-${index}`
+        );
+
+        feedback.textContent =
+            "Identité incorrecte. Les archives restent scellées.";
+
+        feedback.className = "error-text";
+
+        return;
+    }
+
+    solved[index] = true;
+
+    localStorage.setItem(
+        "raphael-jedi",
+        JSON.stringify(solved)
+    );
+
+    renderJedi();
+
+});
+
+
+/* ========================================
+   INITIALISATION
+   ======================================== */
+
+renderJedi();
+
+if (localStorage.getItem("raphael-pdf") === "true") {
+    unlockJedi();
+}
+
+</script>
+
+</body>
+</html>

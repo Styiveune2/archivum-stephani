@@ -61,12 +61,37 @@ const PUZZLES = {
         success: 
             "Le secret du Conseil a été révélé. Les fragments mémoriels sont désormais accessibles.",
 
-        unlock: ["fragments"],
+        unlock: [
+    "fragments",
+    "raphael",
+    "simon",
+    "adele",
+    "charlotte"
+],
 
         hints: [
             "Chacun des quatre témoignages contient une clef.",
             "Chaque clef correspond à un chiffre.",
             "Respectez l'ordre des quatre membres indiqué dans les archives."
+    ]
+},
+    raphael: {
+         title: "Memoria itinerum",
+
+         question: "Inscrivez la clef finale du fragment de Raphaël.",
+
+        answers: ["73924"],
+
+        success: "Le fragment mémoriel de Raphaël a été restauré.",
+
+        unlock: [],
+
+        gem: 0,
+
+        hints: [
+            "Avez-vous retrouvé le testament du Grand Sensei ?",
+            "Reconstituez correctement les liens familiaux.",
+            "Lisez les chiffres de haut en bas et de gauche à droite."
     ]
 }
 };

@@ -129,6 +129,63 @@ const SECTIONS = {
         ` : ""}
     `,
 
+    raphael: () => `
+    <h2>Fragmentvm I — Memoria Itinervm</h2>
+
+    <p class="muted">Dossier personnel — Raphaël</p>
+
+    <article class="document">
+
+        <h3>MEMORIA CORRVPTA — I</h3>
+
+        <p>Raphaël,</p>
+
+        <p>
+            Parmi les souvenirs que la Couronne
+            m'a dérobés subsistent des éclats étranges.
+        </p>
+
+        <p>
+            Des chemins parcourus ensemble.
+            Des aventures improbables.
+            Des événements qui auraient dû nous
+            accabler, mais dont nous avons préféré rire.
+        </p>
+
+        <p>
+            La nuit était déjà tombée.
+            Notre voyage aurait dû se poursuivre
+            sans encombre.
+        </p>
+
+        <p>
+            Pourtant, l'une des quatre roues
+            du destin nous abandonna.
+        </p>
+
+        <p class="son-memory">SON 😭</p>
+
+        <p>
+            Retrouve le lieu où reposent les machines
+            de nos aventures.
+        </p>
+
+        <p>
+            C'est là que j'ai dissimulé
+            la suite de mes souvenirs.
+        </p>
+
+        <p><i>Memoria non moritur.</i></p>
+
+    </article>
+
+    ${renderPuzzle("raphael")}
+
+    <button data-open="fragments">
+        Retour aux fragments
+    </button>
+`,
+
     conseil: () => `
         <h2>Le Conseil des Quatre</h2>
 
@@ -190,13 +247,38 @@ const SECTIONS = {
 `,
 
     fragments: () => `
-        <h2>Fragments mémoriels</h2>
+    <h2>Fragments mémoriels</h2>
 
-        <p>
-            Les quatre fragments de l'âme attendent
-            leur restauration.
-        </p>
-    `,
+    <p class="muted">
+        Dossier IV — Fragmenta memoriae
+    </p>
+
+    <p>
+        Quatre fragments de l'âme de Stéphanos
+        demeurent dispersés.
+    </p>
+
+    <p>
+        Chacun d'entre vous possède les souvenirs
+        nécessaires à la restauration de l'un d'eux.
+    </p>
+
+    <div class="fragment-grid">
+
+        ${renderFragmentCard("raphael", "Raphaël", 0,
+            "Memoria itinerum")}
+
+        ${renderFragmentCard("simon", "Simon", 1,
+            "Fragmentum II")}
+
+        ${renderFragmentCard("adele", "Adèle", 2,
+            "Fragmentum III")}
+
+        ${renderFragmentCard("charlotte", "Charlotte", 3,
+            "Fragmentum IV")}
+
+    </div>
+`,
 
     restauration: () => `
         <h2>Restauration de la Couronne</h2>
@@ -208,6 +290,39 @@ const SECTIONS = {
         </p>
     `
 };
+
+function renderFragmentCard(id, name, index, subtitle) {
+
+    const restored = state.gems[index];
+    const available = Object.hasOwn(SECTIONS, id);
+
+    return `
+        <div class="fragment-card
+                    fragment-${index}
+                    ${restored ? "fragment-restored" : ""}">
+
+            <div class="fragment-symbol">◆</div>
+
+            <h3>${name}</h3>
+
+            <p>${subtitle}</p>
+
+            <p class="fragment-status">
+                ${restored
+                    ? "FRAGMENTVM RESTITVTVM"
+                    : "ANIMA DISPERSA"}
+            </p>
+
+            <button data-open="${id}"
+                    ${available ? "" : "disabled"}>
+                ${restored
+                    ? "Consulter le fragment"
+                    : "Explorer les souvenirs"}
+            </button>
+
+        </div>
+    `;
+}
 
 function renderPuzzle(id) {
 
@@ -416,10 +531,13 @@ document.addEventListener("submit", event => {
     PUZZLES[id].unlock.forEach(unlockSection);
 
       GameStorage.save(state);
-
       openSection(currentSection);
 
-      Effects.show("success");
+      if (Number.isInteger(PUZZLES[id].gem)) {
+      restoreGem(PUZZLES[id].gem);
+      } else {
+         Effects.show("success");
+    }
 });
 
 function resetGame() {
