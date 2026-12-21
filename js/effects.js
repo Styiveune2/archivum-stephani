@@ -214,3 +214,60 @@ document.addEventListener("DOMContentLoaded", () => {
         Effects.updateSoundButton();
     }
 });
+Effects.finale = function () {
+
+    if (document.getElementById("final-overlay")) return;
+
+    const overlay = document.createElement("div");
+
+    overlay.id = "final-overlay";
+
+    overlay.innerHTML = `
+        <div class="final-sequence">
+
+            <div class="final-gems">
+                <span>◆</span>
+                <span>◆</span>
+                <span>◆</span>
+                <span>◆</span>
+            </div>
+
+            <div class="final-emblem">♛</div>
+
+            <div class="final-heading">
+                CORONA LIBERATA
+            </div>
+
+            <div class="final-motto">
+                AMICITIA AETERNA
+            </div>
+
+            <div class="final-message">
+                Étienne est libre.
+            </div>
+
+            <button id="final-return">
+                Revenir aux archives
+            </button>
+
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    document.getElementById("final-return")
+        .addEventListener("click", () => {
+
+            overlay.remove();
+
+            openSection("restauration");
+
+        });
+
+    setTimeout(() => this.play("gem"), 1000);
+
+    setTimeout(() => this.play("gem"), 2500);
+
+    setTimeout(() => this.play("complete"), 4500);
+
+};

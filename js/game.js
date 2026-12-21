@@ -411,16 +411,74 @@ charlotte: () => `
         Retour aux fragments
     </button>
 `,
+    restauration: () => state.completed ? `
+    <div class="final-victory">
+        <div class="final-symbol">✠</div>
+        <h2>CORONA LIBERATA</h2>
+        <p>AMICITIA AETERNA</p>
+        <hr>
+        <h1>Étienne est libre.</h1>
+        <p>XXII DECEMBRIS MMXXVI</p>
+    </div>
+` : `
+    <h2>Restitvtio Coronae</h2>
 
-    restauration: () => `
-        <h2>Restauration de la Couronne</h2>
+    <article class="document">
 
-        <p>
-            La Couronne ne pourra être restaurée
-            que lorsque les quatre fragments auront
-            été réunis.
-        </p>
-    `
+        <h3>ANIMA RESTITVTA</h3>
+
+        <p>Les quatre fragments sont réunis.</p>
+
+        <p>Après treize siècles de silence, les quatre
+        gemmes de la Couronne ont retrouvé leur éclat originel.</p>
+
+        <p>L'âme de Stéphanos est désormais entière.</p>
+
+        <p><strong>Pourtant, la malédiction demeure.</strong></p>
+
+        <p>Justinien avait voulu faire de la Couronne
+        un instrument de puissance et de domination.
+        Le Conseil des Quatre lui avait secrètement
+        conféré une tout autre destinée.</p>
+
+        <p>Chacune de ses gemmes renferme une vertu
+        dont vous avez restauré l'essence sans même
+        en connaître la véritable nature.</p>
+
+        <p>L'heure est désormais venue de découvrir
+        le véritable visage de la Couronne.</p>
+
+        <p><strong>Stéphanos détient votre dernière clef.</strong></p>
+
+        <p><i>Non potestas, sed amicitia.</i></p>
+
+    </article>
+
+    <div class="puzzle-box">
+
+        <h3>FORMVLA LIBERATIONIS</h3>
+
+        <p>Inscrivez la formule de libération.</p>
+
+        <form id="liberation-form">
+
+            <textarea
+                name="formula"
+                rows="4"
+                placeholder="Formula liberationis..."
+                required
+                autocomplete="off"></textarea>
+
+            <button type="submit">
+                Briser la malédiction
+            </button>
+
+        </form>
+
+        <p id="liberation-feedback" aria-live="polite"></p>
+
+    </div>
+`
 };
 
 function renderFragmentCard(id, name, index, subtitle) {
@@ -722,4 +780,49 @@ document.addEventListener("fullscreenchange", () => {
 
     fullscreenButton.title = label;
     fullscreenButton.setAttribute("aria-label", label);
+});
+document.addEventListener("submit", event => {
+
+    const form = event.target;
+
+    if (form.id !== "liberation-form") return;
+
+    event.preventDefault();
+
+    if (!state.gems.every(Boolean) || state.completed) return;
+
+    const formula = new FormData(form).get("formula");
+
+    const normalizeFormula = value =>
+        String(value)
+            .toLowerCase()
+            .replace(/v/g, "u")
+            .replace(/[^a-z]/g, "");
+
+    const expected =
+        "Per gaudium, per fidem, per benevolentiam, per sapientiam";
+
+    if (normalizeFormula(formula) !== normalizeFormula(expected)) {
+
+        const feedback =
+            document.getElementById("liberation-feedback");
+
+        feedback.textContent =
+            "La malédiction demeure. Vérifiez la formule.";
+
+        feedback.className = "error";
+
+        Effects.error(form);
+
+        return;
+    }
+
+    state.completed = true;
+
+    GameStorage.save(state);
+
+    Curse.stop();
+
+    Effects.finale();
+
 });
