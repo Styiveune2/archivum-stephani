@@ -525,9 +525,11 @@ const Admin = {
 
             case "reset":
 
+                this.panel.close();
+
                 resetGame();
 
-                break;
+                return;
 
             default:
 
