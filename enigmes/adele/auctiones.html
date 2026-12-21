@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galerie Vazquez — Vente aux enchères</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #1c1318;
+            color: #f4e3bf;
+        }
+
+        .auction-container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px 15px 40px;
+        }
+
+        .auction-header {
+            text-align: center;
+            padding: 25px 0;
+            border-bottom: 2px solid #b48b43;
+        }
+
+        .auction-header h1 {
+            color: #e5b967;
+            font-size: 2rem;
+        }
+
+        .auction-header .symbol {
+            font-size: 3rem;
+        }
+
+        .auction-intro {
+            background: #f7f0df;
+            color: #34291d;
+            border: 2px solid #b48b43;
+            padding: 20px;
+            margin: 25px 0;
+            line-height: 1.7;
+        }
+
+        .auction-intro h2 {
+            color: #a51d24;
+        }
+
+        .lot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .lot {
+            min-height: 155px;
+            padding: 15px;
+            background: #2c2025;
+            color: #f4e3bf;
+            border: 1px solid #62454c;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .lot.selected {
+            background: #50313b;
+            border-color: #e5b967;
+            box-shadow: 0 0 12px #e5b96733;
+        }
+
+        .lot-number {
+            color: #b9a2a8;
+            font-size: .75rem;
+        }
+
+        .lot-symbol {
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .lot-name {
+            font-weight: bold;
+        }
+
+        .lot-price {
+            color: #e5b967;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .auction-total {
+            border: 1px solid #b48b43;
+            background: #2c2025;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        #total {
+            font-size: 2.2rem;
+            color: #e5b967;
+            font-weight: bold;
+        }
+
+        .auction-button {
+            width: 100%;
+            padding: 15px;
+            background: #a51d24;
+            color: #f7f0df;
+            border: 1px solid #b48b43;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .auction-button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        #feedback {
+            text-align: center;
+            margin: 20px 0;
+            color: #d78a8a;
+        }
+
+        .success-panel {
+            padding: 25px;
+            border: 2px solid #b48b43;
+            background: #2c2025;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .success-panel h2 {
+            color: #8dbb86;
+        }
+
+        .secret-code {
+            font-size: 2.5rem;
+            color: #e5b967;
+            letter-spacing: 6px;
+            font-weight: bold;
+        }
+
+        .salvador {
+            width: 100%;
+            max-width: 400px;
+            display: block;
+            margin: 20px auto;
+            border: 1px solid #b48b43;
+        }
+
+        footer {
+            text-align: center;
+            color: #b9a2a8;
+            font-size: .75rem;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auction-container">
+
+    <header class="auction-header">
+
+        <div class="symbol">⚖</div>
+
+        <p>GALERIE D'ART VAZQUEZ</p>
+
+        <h1>VENTE EXCEPTIONNELLE</h1>
+
+        <p>Séville — Collection privée de Salvador Vazquez</p>
+
+    </header>
+
+    <main id="auction-content"></main>
+
+    <footer>
+        GALERIE VAZQUEZ · LA QUALITÉ A UN PRIX
+    </footer>
+
+</div>
+
+<script>
+
+const STORAGE_KEY = "mlcamping-auction-v1";
+
+const lots = [
+    { name: "Pistolet à eau bleu", symbol: "💦", price: 125, real: false },
+    { name: "Sabre laser vert", symbol: "🟢", price: 380, real: false },
+    { name: "Collier de perles", symbol: "📿", price: 210, real: false },
+    { name: "Pistolet à eau jaune", symbol: "💦", price: 450, real: true },
+    { name: "Couronne en or massif", symbol: "👑", price: 900, real: false },
+    { name: "Sabre laser rouge", symbol: "🔴", price: 720, real: true },
+    { name: "Bracelet de coquillages", symbol: "🐚", price: 310, real: false },
+    { name: "Sculpture antique de Séville", symbol: "🏺", price: 500, real: false },
+    { name: "Collier de coquillages", symbol: "🐚", price: 630, real: true },
+    { name: "Pistolet à eau rose", symbol: "💦", price: 180, real: false },
+    { name: "Sabre laser violet", symbol: "🟣", price: 850, real: false },
+    { name: "Certificat signé Salvador", symbol: "📜", price: 999, real: false }
+];
+
+let selected = [];
+
+const content = document.getElementById("auction-content");
+
+function renderAuction() {
+
+    content.innerHTML = `
+        <article class="auction-intro">
+
+            <h2>Mesdames, Messieurs,</h2>
+
+            <p>Moi, Salvador Vazquez, éminent propriétaire
+            d'une galerie d'art, ai l'immense honneur de
+            vous présenter une collection d'objets
+            d'une valeur inestimable.</p>
+
+            <p>Contrairement aux rumeurs circulant
+            à mon sujet, ma galerie ne rencontre
+            absolument aucune difficulté financière.</p>
+
+            <p>Tous les objets présentés dans ce catalogue
+            sont évidemment authentiques.</p>
+
+            <p><strong>Enfin, presque tous.</strong></p>
+
+            <p>Trois de ces objets appartiennent véritablement
+            aux souvenirs de Stéphanos. Les autres ne sont
+            que de vulgaires contrefaçons.</p>
+
+            <p>Concertez-vous afin d'identifier les trois
+            véritables pièces de cette collection.</p>
+
+            <p>Je vous souhaite une excellente
+            vente aux enchères.</p>
+
+            <p><strong>Salvador Vazquez</strong></p>
+
+            <p><i>P.-S. : Les paiements de 500 000 euros
+            sont particulièrement appréciés.</i></p>
+
+        </article>
+
+        <h2>Catalogue des lots</h2>
+
+        <p id="selection-count">0 / 3 lots sélectionnés</p>
+
+        <div class="lot-grid" id="lot-grid"></div>
+
+        <div class="auction-total">
+
+            <p>Montant total des acquisitions</p>
+
+            <div id="total">0 €</div>
+
+        </div>
+
+        <button id="validate" class="auction-button" disabled>
+            Adjugé, vendu !
+        </button>
+
+        <p id="feedback" aria-live="polite"></p>
+    `;
+
+    document.getElementById("validate")
+        .addEventListener("click", validateAuction);
+
+    updateLots();
+}
+
+function updateLots() {
+
+    document.getElementById("lot-grid").innerHTML =
+        lots.map((lot, index) => `
+            <button type="button"
+                class="lot ${selected.includes(index) ? "selected" : ""}"
+                data-lot="${index}"
+                aria-pressed="${selected.includes(index)}">
+
+                <div class="lot-number">
+                    LOT ${String(index + 1).padStart(2, "0")}
+                    ${selected.includes(index) ? " — ✓" : ""}
+                </div>
+
+                <div class="lot-symbol">${lot.symbol}</div>
+
+                <div class="lot-name">${lot.name}</div>
+
+                <div class="lot-price">${lot.price} €</div>
+
+            </button>
+        `).join("");
+
+    document.querySelectorAll("[data-lot]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const index = Number(button.dataset.lot);
+
+                if (selected.includes(index)) {
+
+                    selected = selected.filter(
+                        value => value !== index
+                    );
+
+                } else if (selected.length < 3) {
+
+                    selected.push(index);
+
+                }
+
+                document.getElementById("feedback")
+                    .textContent = "";
+
+                updateLots();
+            });
+        });
+
+    const total = selected.reduce(
+        (sum, index) => sum + lots[index].price,
+        0
+    );
+
+    document.getElementById("total").textContent =
+        total.toLocaleString("fr-FR") + " €";
+
+    document.getElementById("selection-count").textContent =
+        selected.length + " / 3 lots sélectionnés";
+
+    document.getElementById("validate").disabled =
+        selected.length !== 3;
+}
+
+function validateAuction() {
+
+    if (selected.length !== 3) return;
+
+    if (!selected.every(index => lots[index].real)) {
+
+        document.getElementById("feedback").textContent =
+            "Des contrefaçons figurent parmi vos acquisitions. " +
+            "Salvador vous remercie néanmoins pour votre générosité.";
+
+        return;
+    }
+
+    localStorage.setItem(STORAGE_KEY, "completed");
+
+    renderSuccess();
+
+    window.scrollTo(0, 0);
+}
+
+function renderSuccess() {
+
+    content.innerHTML = `
+        <section class="success-panel">
+
+            <h2>AUTHENTICITAS CONFIRMATA</h2>
+
+            <p>Félicitations ! Les trois objets authentiques
+            ont été retrouvés.</p>
+
+            <p>Votre facture définitive s'élève à :</p>
+
+            <div class="secret-code">1800 €</div>
+
+            <p><strong>Conservez précieusement ce montant.</strong></p>
+
+            <p>Salvador vous remercie pour votre contribution
+            à la prospérité de sa galerie.</p>
+
+            <p>Il espère pouvoir prochainement
+            rembourser ses dettes.</p>
+
+            <img class="salvador"
+                src="../../assets/images/mlcamping/salvador.jpg"
+                alt="Dossier original de Salvador Vazquez">
+
+            <hr>
+
+            <h2>MEMORIA AESTIVA</h2>
+
+            <p>Les souvenirs de l'été ne sauraient
+            demeurer enfermés entre quatre murs.</p>
+
+            <p>Retrouvez désormais le lieu où l'on
+            pourrait planter une tente, contempler
+            le ciel et profiter du grand air.</p>
+
+            <p>Le dernier témoignage vous y attend.</p>
+
+            <p><i>In unitate, fraternitas.</i></p>
+
+        </section>
+    `;
+}
+
+function resetAuction() {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+}
+
+if (localStorage.getItem(STORAGE_KEY) === "completed") {
+    renderSuccess();
+} else {
+    renderAuction();
+}
+
+</script>
+
+</body>
+</html>

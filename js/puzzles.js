@@ -65,7 +65,6 @@ const PUZZLES = {
     "fragments",
     "raphael",
     "simon",
-    "adele",
     "charlotte"
 ],
 
@@ -111,6 +110,19 @@ const PUZZLES = {
             "Avez-vous retrouvé le rapport de mission interdimensionnelle ?",
             "Prenez en compte les bugs affectant chaque récompense.",
             "Additionnez les trois récompenses effectivement obtenues."
+    ]
+},
+adele: {
+    title: "Memoria absentium",
+    question: "Inscrivez la clef finale du fragment des absentes.",
+    answers: ["26065826"],
+    success: "Le fragment mémoriel de Camille et Adèle a été restauré.",
+    unlock: [],
+    gem: 2,
+    hints: [
+        "Avez-vous retrouvé le dernier parchemin ?",
+        "Toutes les informations recueillies sont importantes.",
+        "Respectez les opérations indiquées dans le parchemin."
     ]
 },
     charlotte: {

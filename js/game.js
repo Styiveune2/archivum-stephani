@@ -271,8 +271,8 @@ const SECTIONS = {
         ${renderFragmentCard("simon", "Simon", 1,
             "Memoria concordiae")}
 
-        ${renderFragmentCard("adele", "Adèle", 2,
-            "Fragmentum III")}
+        ${renderFragmentCard("adele", "Camille et Adèle",2,
+            "Memoria absentium")}
 
         ${renderFragmentCard("charlotte", "Charlotte", 3,
             "Memoria sapientiae")}
@@ -312,6 +312,62 @@ simon: () => `
     </article>
 
     ${renderPuzzle("simon")}
+
+    <button data-open="fragments">
+        Retour aux fragments
+    </button>
+`,
+adele: () => `
+    <h2>Fragmentvm III — Memoria Absentivm</h2>
+
+    <p class="muted">
+        Dossier collectif — Camille et Adèle
+    </p>
+
+    <article class="document">
+
+        <h3>MEMORIA CORRVPTA — III</h3>
+
+        <p>Tous ceux qui nous sont chers ne peuvent
+        être présents lorsque nous avons besoin d'eux.</p>
+
+        <p>Pourtant, l'absence n'efface ni les souvenirs,
+        ni les liens qui nous unissent.</p>
+
+        <p>Camille et Adèle n'ont pu vous rejoindre
+        aujourd'hui. Mais leur place parmi nous demeure.</p>
+
+        <p>Souvenez-vous de cet été, de ces journées
+        et de ces nuits passées ensemble sous
+        l'hospitalité de Marie-Lau.</p>
+
+        <p>Des déguisements improbables, des complots
+        incessants, des crimes fictifs et d'un Killer
+        auquel votre cher Stéphanos s'est révélé
+        particulièrement incompétent.</p>
+
+        <p>Souvenez-vous également des autres
+        habitants de cette demeure.</p>
+
+        <p><strong>Staline. Vador. Natacha.</strong></p>
+
+        <p>Trois félins auxquels s'est récemment
+        joint un quatrième compagnon.</p>
+
+        <p>Celui-ci possède ici un homologue,
+        gardien fidèle de ma demeure.</p>
+
+        <p>Retrouvez-le. Il porte sur lui la clef
+        de vos prochains souvenirs.</p>
+
+        <p>Il vous appartient, à tous les trois,
+        de restaurer ce fragment au nom des absentes.</p>
+
+        <p><i>Memoria non moritur.</i></p>
+
+    </article>
+
+    ${renderPuzzle("adele")}
 
     <button data-open="fragments">
         Retour aux fragments
@@ -370,7 +426,9 @@ charlotte: () => `
 function renderFragmentCard(id, name, index, subtitle) {
 
     const restored = state.gems[index];
-    const available = Object.hasOwn(SECTIONS, id);
+    const available =
+    Object.hasOwn(SECTIONS, id) &&
+    state.unlocked.includes(id);
 
     return `
         <div class="fragment-card
@@ -393,7 +451,9 @@ function renderFragmentCard(id, name, index, subtitle) {
                     ${available ? "" : "disabled"}>
                 ${restored
                     ? "Consulter le fragment"
-                    : "Explorer les souvenirs"}
+                    : available
+                       ? "Explorer les souvenirs"
+                       : "Fragment scellé 🔒"}
             </button>
 
         </div>
@@ -475,6 +535,13 @@ function restoreGem(index) {
     }
 
     state.gems[index] = true;
+    if (
+    state.gems[0] &&
+    state.gems[1] &&
+    state.gems[3]
+) {
+    unlockSection("adele");
+}
 
     const allRestored = state.gems.every(Boolean);
 
