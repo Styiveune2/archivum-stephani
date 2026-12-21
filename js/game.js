@@ -526,22 +526,19 @@ function unlockSection(section) {
 
 function restoreGem(index) {
 
-    if (!Number.isInteger(index) || index < 0 || index > 3) {
-        return;
-    }
-
-    if (state.gems[index]) {
-        return;
-    }
+    if (!Number.isInteger(index) || index < 0 || index > 3) return;
+    if (state.gems[index]) return;
 
     state.gems[index] = true;
+
+    // Déverrouillage du fragment collectif
     if (
-    state.gems[0] &&
-    state.gems[1] &&
-    state.gems[3]
-) {
-    unlockSection("adele");
-}
+        state.gems[0] &&
+        state.gems[1] &&
+        state.gems[3]
+    ) {
+        unlockSection("adele");
+    }
 
     const allRestored = state.gems.every(Boolean);
 
@@ -551,6 +548,8 @@ function restoreGem(index) {
 
     GameStorage.save(state);
 
+    // Actualisation du contenu et des cartes
+    openSection(currentSection);
     updateInterface();
 
     if (allRestored) {
