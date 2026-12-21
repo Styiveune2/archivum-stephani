@@ -10,13 +10,17 @@ const Admin = {
         archives: "Archives impériales",
         conseil: "Conseil des Quatre",
         fragments: "Fragments mémoriels",
-        restauration: "Restauration"
+        raphael: "Fragment de Raphaël",
+        simon: "Fragment de Simon",
+        adele: "Fragment de Camille et Adèle",
+        charlotte: "Fragment de Charlotte",
+        restauration: "Restauration de la Couronne"
     },
 
     gems: [
         "Raphaël — Joie",
         "Simon — Foi",
-        "Adèle — Bienveillance",
+        "Camille et Adèle — Bienveillance",
         "Charlotte — Sagesse"
     ],
 
@@ -207,7 +211,13 @@ const Admin = {
 
             <p class="admin-curse-status">
                 Malédiction :
-                ${Curse.enabled ? "ACTIVE" : "SUSPENDUE"}
+                ${state.completed
+                    ? "BRISÉE"
+                    : state.gems.every(Boolean)
+                        ? "EN ATTENTE DE LIBÉRATION"
+                        : Curse.enabled
+                            ? "ACTIVE"
+                            : "SUSPENDUE"}
             </p>
 
             <div class="admin-actions">
@@ -248,6 +258,41 @@ const Admin = {
 
             </div>
 
+            <h3>LIBERATIO STEPHANI</h3>
+
+            <p>
+                État de la quête :
+                <strong>
+                    ${state.completed
+                        ? "CORONA LIBERATA"
+                        : "EN COURS"}
+                </strong>
+            </p>
+
+            <div class="admin-actions">
+
+                ${button(
+                    "test-finale",
+                    "",
+                    "Tester l'animation finale"
+                )}
+
+                ${button(
+                    "force-finale",
+                    "",
+                    "Forcer la libération",
+                    state.completed
+                )}
+
+                ${button(
+                    "cancel-finale",
+                    "",
+                    "Annuler la victoire",
+                    !state.completed
+                )}
+
+            </div>
+
             <h3>RESTITVTIO</h3>
 
             ${button(
@@ -282,15 +327,59 @@ const Admin = {
                     state.gems[index] = false;
                     state.completed = false;
 
+                    // Réinitialisation de l'énigme associée
+
+                    state.solved = state.solved.filter(key =>
+                        PUZZLES[key]?.gem !== index
+                    );
+
+                    // Verrouillage de la restauration finale
+
                     state.unlocked = state.unlocked.filter(
                         key => key !== "restauration"
                     );
+
+                    // Vérification des prérequis du fragment collectif
+
+                    if (
+                        !state.gems[0] ||
+                        !state.gems[1] ||
+                        !state.gems[3]
+                    ) {
+
+                        state.gems[2] = false;
+
+                        state.solved = state.solved.filter(
+                            key => key !== "adele"
+                        );
+
+                        state.unlocked = state.unlocked.filter(
+                            key => key !== "adele"
+                        );
+
+                    }
 
                     Curse.refresh();
 
                 } else {
 
+                    // Validation de l'énigme associée
+
+                    Object.entries(PUZZLES).forEach(
+                        ([key, puzzle]) => {
+
+                            if (
+                                puzzle.gem === index &&
+                                !state.solved.includes(key)
+                            ) {
+                                state.solved.push(key);
+                            }
+
+                        }
+                    );
+
                     this.panel.close();
+
                     restoreGem(index);
 
                 }
@@ -325,11 +414,19 @@ const Admin = {
 
                 state.solved.push(value);
 
-                puzzle.unlock.forEach(unlockSection);
+                (puzzle.unlock || []).forEach(unlockSection);
 
                 this.panel.close();
 
-                Effects.show("success");
+                if (Number.isInteger(puzzle.gem)) {
+
+                    restoreGem(puzzle.gem);
+
+                } else {
+
+                    Effects.show("success");
+
+                }
 
                 break;
 
@@ -364,6 +461,67 @@ const Admin = {
                 Effects.show(value);
 
                 return;
+
+            case "test-finale": {
+
+                if (typeof Effects.finale !== "function") {
+
+                    alert("Animation finale indisponible.");
+                    return;
+
+                }
+
+                this.panel.close();
+
+                Effects.finale();
+
+                return;
+
+            }
+
+            case "force-finale": {
+
+                if (!confirm(
+                    "Restaurer toutes les gemmes et briser définitivement la malédiction ?"
+                )) {
+                    return;
+                }
+
+                state.gems = [true, true, true, true];
+
+                state.solved = Object.keys(PUZZLES);
+
+                state.unlocked = Object.keys(SECTIONS);
+
+                state.completed = true;
+
+                GameStorage.save(state);
+
+                Curse.stop();
+
+                this.panel.close();
+
+                openSection("restauration");
+
+                if (typeof Effects.finale === "function") {
+
+                    Effects.finale();
+
+                }
+
+                return;
+
+            }
+
+            case "cancel-finale":
+
+                if (!confirm("Annuler la libération finale ?")) {
+                    return;
+                }
+
+                state.completed = false;
+
+                break;
 
             case "reset":
 
