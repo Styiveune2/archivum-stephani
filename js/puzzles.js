@@ -93,6 +93,44 @@ const PUZZLES = {
             "Reconstituez correctement les liens familiaux.",
             "Lisez les chiffres de haut en bas et de gauche à droite."
     ]
+},
+    simon: {
+        title: "Memoria concordiae",
+
+        question: "Inscrivez la clef finale du fragment de Simon.",
+
+        answers: ["3100"],
+
+        success: "Le fragment mémoriel de Simon a été restauré.",
+
+        unlock: [],
+
+        gem: 1,
+
+        hints: [
+            "Avez-vous retrouvé le rapport de mission interdimensionnelle ?",
+            "Prenez en compte les bugs affectant chaque récompense.",
+            "Additionnez les trois récompenses effectivement obtenues."
+    ]
+},
+    charlotte: {
+        title: "Memoria sapientiae",
+
+        question: "Inscrivez la clef finale du fragment de Charlotte.",
+
+        answers: ["09052024"],
+
+        success: "Le fragment mémoriel de Charlotte a été restauré.",
+
+        unlock: [],
+
+        gem: 3,
+
+        hints: [
+        "Avez-vous retrouvé le parchemin Pactum Aeternum ?",
+        "Souvenez-vous du jour de fondation du Pacte.",
+        "C'était un 9 mai"
+    ]
 }
 };
 

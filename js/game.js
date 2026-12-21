@@ -269,15 +269,91 @@ const SECTIONS = {
             "Memoria itinerum")}
 
         ${renderFragmentCard("simon", "Simon", 1,
-            "Fragmentum II")}
+            "Memoria concordiae")}
 
         ${renderFragmentCard("adele", "Adèle", 2,
             "Fragmentum III")}
 
         ${renderFragmentCard("charlotte", "Charlotte", 3,
-            "Fragmentum IV")}
+            "Memoria sapientiae")}
 
     </div>
+`,
+simon: () => `
+    <h2>Fragmentvm II — Memoria Concordiae</h2>
+    <p class="muted">Dossier personnel — Simon</p>
+
+    <article class="document">
+        <h3>MEMORIA CORRVPTA — II</h3>
+
+        <p>Simon,</p>
+
+        <p>Parmi les souvenirs que la Couronne m'a dérobés
+        subsistent nos longues conversations.</p>
+
+        <p>Nous avons interrogé ensemble les mystères de Dieu,
+        les affaires des hommes et le destin des peuples.</p>
+
+        <p>Nos chemins ne furent pas toujours identiques.
+        Pourtant, bien souvent, ils nous conduisirent aux
+        mêmes interrogations, aux mêmes espérances et
+        aux mêmes convictions.</p>
+
+        <p>Ce qui nous unit est parfois plus grand
+        que ce qui nous distingue.</p>
+
+        <p>Deux livres témoignent de cette mémoire.
+        Retrouve, parmi mes ouvrages religieux, le document
+        qui rassemble leurs paroles.</p>
+
+        <p>Il te guidera vers le premier secret.</p>
+
+        <p><i>In concordia, veritas.</i></p>
+    </article>
+
+    ${renderPuzzle("simon")}
+
+    <button data-open="fragments">
+        Retour aux fragments
+    </button>
+`,
+charlotte: () => `
+    <h2>Fragmentvm IV — Memoria Sapientiae</h2>
+    <p class="muted">Dossier personnel — Charlotte</p>
+
+    <article class="document">
+        <h3>MEMORIA CORRVPTA — IV</h3>
+
+        <p>Charlotte,</p>
+
+        <p>Parmi les souvenirs que la Couronne m'a dérobés
+        subsistent nos premières réflexions sur la justice,
+        nos débats interminables et nos désaccords parfois
+        bien prévisibles.</p>
+
+        <p>Nous avons appris ensemble que le droit ne se
+        résume pas à des articles, que la justice ne se
+        confond pas toujours avec la loi et que certaines
+        convictions méritent d'être défendues.</p>
+
+        <p>Mais il existe également des engagements
+        qu'aucun législateur ne saurait imposer.</p>
+
+        <p>Retrouve les traces de ces souvenirs.</p>
+
+        <p>Pour commencer, le baccalauréat et ses revers inattendus...</p>
+
+        <p>Une convocation t'attend dans le bureau,
+        dans le gros tiroir à gauche avec mes anciens cours.</p>
+
+        <p><i>Sapientia et fidelitas.</i></p>
+    </article>
+
+    ${renderPuzzle("charlotte")}
+
+    <button data-open="fragments">
+        Retour aux fragments
+    </button>
 `,
 
     restauration: () => `

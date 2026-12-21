@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Memoria Sapientiae — Archivum Stephani</title>
+
+    <link rel="icon" href="../../assets/sceaux/armoiries.png">
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #100d13;
+            color: #e8dfd0;
+        }
+
+        .mission-container {
+            max-width: 760px;
+            margin: auto;
+            padding: 20px 15px 40px;
+        }
+
+        .mission-header {
+            text-align: center;
+            padding: 25px 0;
+            border-bottom: 1px solid #59452e;
+        }
+
+        .mission-header img {
+            width: 85px;
+        }
+
+        .mission-header h1 {
+            font-size: 1.6rem;
+            color: #ead09a;
+        }
+
+        .mission-panel {
+            background: #1b151f;
+            border: 1px solid #59452e;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .mission-panel h2 {
+            text-align: center;
+            color: #ead09a;
+        }
+
+        .mission-panel button {
+            cursor: pointer;
+        }
+
+        .mission-panel input[type="text"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        .full-button {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .step-dot {
+            width: 13px;
+            height: 13px;
+            transform: rotate(45deg);
+            background: #39313e;
+            border: 1px solid #59452e;
+        }
+
+        .step-dot.active {
+            background: #548bea;
+            box-shadow: 0 0 12px #548bea;
+        }
+
+        .step-dot.finished {
+            background: #c9a45c;
+        }
+
+        .feedback {
+            text-align: center;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .feedback.error {
+            color: #d78a8a;
+        }
+
+        .feedback.success {
+            color: #8dbb86;
+        }
+
+        .certificate {
+            border: 2px solid #c9a45c;
+            padding: 25px 15px;
+            text-align: center;
+            background: #211b26;
+        }
+
+        .certificate-symbol {
+            font-size: 65px;
+            color: #8dbb86;
+        }
+
+        .grade {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ead09a;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .event-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            background: #211b26;
+            color: #e8dfd0;
+            border: 1px solid #59452e;
+            border-radius: 4px;
+            padding: 14px;
+            margin: 10px 0;
+        }
+
+        .event-card.selected {
+            border-color: #c9a45c;
+            background: #352a3d;
+        }
+
+        .event-rank {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #39313e;
+            color: #ead09a;
+            font-weight: bold;
+        }
+
+        .option-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            background: #211b26;
+            border: 1px solid #59452e;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: #548bea;
+        }
+
+        .legal-case {
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #59452e;
+            border-radius: 4px;
+            background: #211b26;
+        }
+
+        .legal-case.correct {
+            border-color: #8dbb86;
+        }
+
+        .legal-case.incorrect {
+            border-color: #d78a8a;
+        }
+
+        .legal-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .legal-options label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: .9rem;
+            padding: 10px 5px;
+            border: 1px solid #59452e;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .versus {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .versus-symbol {
+            font-size: 2rem;
+            color: #ead09a;
+        }
+
+        .publicist {
+            color: #c9a45c;
+        }
+
+        .privatist {
+            color: #548bea;
+        }
+
+        .scoreboard {
+            padding: 15px;
+            border: 1px solid #59452e;
+            text-align: center;
+            color: #ead09a;
+            margin: 20px 0;
+        }
+
+        .destination {
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            color: #ead09a;
+            text-shadow: 0 0 15px #c9a45c66;
+            margin: 25px 0;
+        }
+
+        .mission-footer {
+            text-align: center;
+            font-size: .75rem;
+            letter-spacing: 2px;
+            color: #9c909e;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="mission-container">
+
+    <header class="mission-header">
+        <img src="../../assets/sceaux/armoiries.png" alt="Armoiries">
+        <p class="muted">ARCHIVES PRIVÉES</p>
+        <h1>ARCHIVVM STEPHANI</h1>
+        <p>Fragmentvm IV — Memoria Sapientiae</p>
+    </header>
+
+    <div id="progress" class="progress-steps"></div>
+
+    <main id="mission-content"></main>
+
+    <footer class="mission-footer">
+        SUB SIGILLO STEPHANI · MMXXVI
+    </footer>
+
+</div>
+
+<script>
+
+const STORAGE_KEY = "charlotte-sapientiae-v1";
+
+let stage = Number(localStorage.getItem(STORAGE_KEY) || 0);
+
+if (!Number.isInteger(stage) || stage < 0 || stage > 6) {
+    stage = 0;
+}
+
+const content = document.getElementById("mission-content");
+
+const events = [
+    {
+        id: 4,
+        text: "Promulgation de la loi abolissant la peine de mort"
+    },
+    {
+        id: 1,
+        text: "Présentation du projet de loi en Conseil des ministres"
+    },
+    {
+        id: 5,
+        text: "Inscription de l'interdiction dans la Constitution"
+    },
+    {
+        id: 3,
+        text: "Adoption du projet de loi par le Sénat"
+    },
+    {
+        id: 0,
+        text: "Nomination de Robert Badinter comme garde des Sceaux"
+    },
+    {
+        id: 2,
+        text: "Adoption du projet de loi par l'Assemblée nationale"
+    }
+];
+
+const legalCases = [
+    {
+        text: "Contestation de la constitutionnalité d'une loi",
+        answer: "public",
+        letter: "C"
+    },
+    {
+        text: "Litige relatif à une succession",
+        answer: "prive",
+        letter: "H"
+    },
+    {
+        text: "Recours contre un arrêté municipal",
+        answer: "public",
+        letter: "A"
+    },
+    {
+        text: "Demande de divorce",
+        answer: "prive",
+        letter: "M"
+    },
+    {
+        text: "Contestation des résultats d'une élection municipale",
+        answer: "public",
+        letter: "B"
+    },
+    {
+        text: "Litige entre deux entreprises concernant un contrat commercial",
+        answer: "prive",
+        letter: "R"
+    },
+    {
+        text: "Recours contre un décret du Premier ministre",
+        answer: "public",
+        letter: "E"
+    },
+    {
+        text: "Litige entre un propriétaire et son locataire",
+        answer: "prive",
+        letter: "!"
+    }
+];
+
+let chronology = [];
+
+function advance(nextStage) {
+    stage = nextStage;
+    localStorage.setItem(STORAGE_KEY, String(stage));
+    render();
+    window.scrollTo(0, 0);
+}
+
+function renderProgress() {
+
+    const current = [0, 0, 1, 1, 2, 2, 3][stage];
+
+    document.getElementById("progress").innerHTML =
+        [0, 1, 2, 3].map(i => `
+            <span class="step-dot
+                ${i === current ? "active" : ""}
+                ${i < current ? "finished" : ""}">
+            </span>
+        `).join("");
+}
+
+function feedback(message, success = false) {
+    const element = document.getElementById("feedback");
+
+    element.textContent = message;
+    element.className =
+        "feedback " + (success ? "success" : "error");
+}
+
+/* ÉPREUVE I — PIX */
+
+function renderPIX() {
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>MEMORIA VANILLAE</h2>
+
+            <p class="muted">
+                Dossier I — Régularisation administrative
+            </p>
+
+            <article class="document">
+
+                <h3>AVIS DE DERNIER AVERTISSEMENT</h3>
+
+                <p>Chère Charlotte,</p>
+
+                <p>Votre baccalauréat est actuellement
+                menacé d'annulation rétroactive.</p>
+
+                <p>Veuillez inscrire la clef obtenue
+                lors de votre épreuve exceptionnelle
+                de rattrapage PIX.</p>
+
+                <p><strong>Madame Vanille et Madame Gigi</strong></p>
+
+            </article>
+
+            <form id="pix-form">
+
+                <input type="text"
+                    name="code"
+                    placeholder="Clef de régularisation..."
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required>
+
+                <button type="submit" class="full-button">
+                    Régulariser mon dossier
+                </button>
+
+            </form>
+
+            <p id="feedback" class="feedback"
+                aria-live="polite"></p>
+
+        </section>
+    `;
+
+    document.getElementById("pix-form")
+        .addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const answer = new FormData(event.target)
+                .get("code").replace(/\s/g, "");
+
+            if (answer === "4862") {
+                advance(1);
+            } else {
+                feedback(
+                    "Régularisation refusée. " +
+                    "Votre baccalauréat demeure menacé."
+                );
+            }
+        });
+}
+
+function renderCertificate() {
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <div class="certificate">
+
+                <div class="certificate-symbol">✓</div>
+
+                <h2>CERTIFICATIO CONCESSA</h2>
+
+                <p style="color:#8dbb86">
+                    CERTIFICATION PIX OBTENUE
+                </p>
+
+                <p>Félicitations, Charlotte.</p>
+
+                <p>Votre baccalauréat ne sera
+                finalement pas annulé.</p>
+
+                <div class="grade">20/20</div>
+
+                <p>Madame Vanille et Madame Gigi
+                sont fières de vous.</p>
+
+                <p class="muted"><i>Il était temps.</i></p>
+
+            </div>
+
+            <button id="continue-pix" class="full-button">
+                Accéder aux prochaines archives
+            </button>
+
+        </section>
+    `;
+
+    document.getElementById("continue-pix")
+        .addEventListener("click", () => advance(2));
+}
+
+/* ÉPREUVE II — BADINTER */
+
+function renderBadinter() {
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>DE ABOLITIONE</h2>
+
+            <p class="muted">
+                Dossier II — Badinter le GOAT
+            </p>
+
+            <article class="document">
+
+                <p>Maintenant que ton baccalauréat
+                est officiellement sauvé, revenons
+                à des sujets plus sérieux.</p>
+
+                <p>Te souviens-tu de notre premier
+                exposé de droit ?</p>
+
+                <p>Notre premier travail ensemble.
+                Un sujet qui nous tenait particulièrement
+                à cœur.</p>
+
+                <p>Et surtout...</p>
+
+                <h3>20/20.</h3>
+
+                <p>La Couronne a bouleversé la chronologie
+                de ce combat historique.</p>
+
+                <p>À toi de rétablir l'ordre des événements.</p>
+
+            </article>
+
+            <p>Sélectionne les événements du plus ancien
+            au plus récent.</p>
+
+            <p>Appuie de nouveau sur un événement
+            pour le retirer de ta sélection.</p>
+
+            <div id="chronology"></div>
+
+            <p id="chronology-count"
+                style="text-align:center"></p>
+
+            <button id="validate-chronology"
+                class="full-button">
+                Valider la chronologie
+            </button>
+
+            <button id="reset-chronology"
+                class="full-button">
+                Recommencer
+            </button>
+
+            <p id="feedback" class="feedback"
+                aria-live="polite"></p>
+
+        </section>
+    `;
+
+    updateChronology();
+
+    document.getElementById("validate-chronology")
+        .addEventListener("click", () => {
+
+            if (chronology.length !== events.length) {
+                feedback("Classe tous les événements.");
+                return;
+            }
+
+            const correct = chronology.every(
+                (id, index) => id === index
+            );
+
+            if (!correct) {
+                feedback("La chronologie est incorrecte.");
+                return;
+            }
+
+            advance(3);
+        });
+
+    document.getElementById("reset-chronology")
+        .addEventListener("click", () => {
+
+            chronology = [];
+            updateChronology();
+
+            document.getElementById("feedback")
+                .textContent = "";
+        });
+}
+
+function updateChronology() {
+
+    document.getElementById("chronology").innerHTML =
+        events.map(event => {
+
+            const position = chronology.indexOf(event.id);
+
+            return `
+                <button type="button"
+                    class="event-card
+                        ${position !== -1 ? "selected" : ""}"
+                    data-event="${event.id}"
+                    aria-pressed="${position !== -1}">
+
+                    <span class="event-rank">
+                        ${position === -1 ? "?" : position + 1}
+                    </span>
+
+                    <span>${event.text}</span>
+
+                </button>
+            `;
+        }).join("");
+
+    document.getElementById("chronology-count")
+        .textContent =
+        chronology.length + " / 6 événements classés";
+
+    document.querySelectorAll("[data-event]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const id = Number(button.dataset.event);
+
+                if (chronology.includes(id)) {
+                    chronology = chronology.filter(
+                        value => value !== id
+                    );
+                } else {
+                    chronology.push(id);
+                }
+
+                updateChronology();
+
+                document.getElementById("feedback")
+                    .textContent = "";
+            });
+        });
+}
+
+/* QUESTION CONSTITUTIONNELLE */
+
+function renderConstitution() {
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>CHRONOLOGIA RESTITVTA</h2>
+
+            <div class="grade">20/20</div>
+
+            <p style="text-align:center;color:#8dbb86">
+                Badinter le GOAT.
+            </p>
+
+            <article class="document">
+
+                <h3>QUESTION BONUS</h3>
+
+                <p>Quel article de la Constitution française
+                interdit la condamnation à mort ?</p>
+
+            </article>
+
+            <form id="constitution-form">
+
+                ${["16", "49-3", "66-1", "89"].map(value => `
+                    <label class="option-card">
+                        <input type="radio"
+                            name="article"
+                            value="${value}"
+                            required>
+                        Article ${value}
+                    </label>
+                `).join("")}
+
+                <button type="submit" class="full-button">
+                    Valider la réponse
+                </button>
+
+            </form>
+
+            <p id="feedback" class="feedback"
+                aria-live="polite"></p>
+
+        </section>
+    `;
+
+    document.getElementById("constitution-form")
+        .addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const answer = new FormData(event.target)
+                .get("article");
+
+            if (answer !== "66-1") {
+                feedback("Ce n'est pas le bon article.");
+                return;
+            }
+
+            advance(4);
+        });
+}
+
+/* ÉPREUVE III — PUBLICISTA VS PRIVATISTA */
+
+function renderLegalDuel() {
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>PVBLICISTA CONTRA PRIVATISTA</h2>
+
+            <p class="muted">
+                Dossier III — Duel juridique
+            </p>
+
+            <p>Même lorsqu'il s'agit de Badinter,
+            on finit toujours par faire du droit
+            constitutionnel.</p>
+
+            <div class="scoreboard">
+                Publicistes : 1 — Privatistes : 0
+            </div>
+
+            <article class="document">
+
+                <p>Depuis des temps immémoriaux,
+                deux écoles juridiques s'affrontent.</p>
+
+                <p>D'un côté, les publicistes,
+                défenseurs des institutions,
+                de la Constitution et de la puissance publique.</p>
+
+                <p>De l'autre, les privatistes,
+                persuadés que le Code civil constitue
+                le sommet de la civilisation humaine.</p>
+
+                <p>Charlotte, il est temps de défendre
+                ton école.</p>
+
+                <p>L'honneur des privatistes
+                est entre tes mains.</p>
+
+                <p><i>Dura lex, sed lex.</i></p>
+
+            </article>
+
+            <div class="versus">
+
+                <div class="publicist">
+                    <div class="versus-symbol">🏛</div>
+                    <strong>Étienne</strong>
+                    <p>Publiciste</p>
+                </div>
+
+                <strong>VS</strong>
+
+                <div class="privatist">
+                    <div class="versus-symbol">⚖</div>
+                    <strong>Charlotte</strong>
+                    <p>Privatiste</p>
+                </div>
+
+            </div>
+
+            <form id="legal-form">
+
+                ${legalCases.map((item, index) => `
+                    <div class="legal-case"
+                        id="legal-case-${index}">
+
+                        <p>
+                            <strong>Dossier ${index + 1}</strong>
+                            — ${item.text}
+                        </p>
+
+                        <div class="legal-options">
+
+                            <label>
+                                <input type="radio"
+                                    name="case-${index}"
+                                    value="public"
+                                    required>
+                                Droit public
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                    name="case-${index}"
+                                    value="prive"
+                                    required>
+                                Droit privé
+                            </label>
+
+                        </div>
+
+                    </div>
+                `).join("")}
+
+                <button type="submit" class="full-button">
+                    Rendre le verdict
+                </button>
+
+            </form>
+
+            <p id="feedback" class="feedback"
+                aria-live="polite"></p>
+
+        </section>
+    `;
+
+    document.getElementById("legal-form")
+        .addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const data = new FormData(event.target);
+
+            let score = 0;
+
+            legalCases.forEach((item, index) => {
+
+                const correct =
+                    data.get("case-" + index) === item.answer;
+
+                const card = document.getElementById(
+                    "legal-case-" + index
+                );
+
+                card.classList.toggle("correct", correct);
+                card.classList.toggle("incorrect", !correct);
+
+                if (correct) score++;
+            });
+
+            if (score !== legalCases.length) {
+
+                feedback(
+                    score + " / 8 — Les privatistes " +
+                    "doivent encore faire leurs preuves."
+                );
+
+                return;
+            }
+
+            advance(5);
+        });
+}
+
+/* CAS PRATIQUE — JUGE DES ENFANTS */
+
+function renderChildJudge() {
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>CAUSA FINALIS</h2>
+
+            <div class="grade">8/8</div>
+
+            <article class="document">
+
+                <h3>TRIBUNAL JUDICIAIRE DE CONCORDIA</h3>
+
+                <p class="document-date">
+                    Dossier confidentiel — Assistance éducative
+                </p>
+
+                <p>Un enfant de neuf ans vit dans
+                un environnement familial compromettant
+                gravement sa sécurité et son développement.</p>
+
+                <p>Aucune infraction pénale n'est
+                reprochée à l'enfant.</p>
+
+                <p>Une intervention judiciaire est nécessaire
+                afin d'assurer sa protection.</p>
+
+                <p><strong>Quelle autorité judiciaire est
+                compétente, en droit français, pour ordonner
+                des mesures d'assistance éducative ?</strong></p>
+
+            </article>
+
+            <form id="judge-form">
+
+                ${[
+                    "Le juge administratif",
+                    "Le Conseil constitutionnel",
+                    "Le juge des enfants",
+                    "Le juge de l'exécution"
+                ].map((option, index) => `
+                    <label class="option-card">
+
+                        <input type="radio"
+                            name="judge"
+                            value="${index}"
+                            required>
+
+                        ${option}
+
+                    </label>
+                `).join("")}
+
+                <button type="submit" class="full-button">
+                    Prononcer la décision
+                </button>
+
+            </form>
+
+            <p id="feedback" class="feedback"
+                aria-live="polite"></p>
+
+        </section>
+    `;
+
+    document.getElementById("judge-form")
+        .addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const answer = new FormData(event.target)
+                .get("judge");
+
+            if (answer !== "2") {
+                feedback("Cette autorité n'est pas compétente.");
+                return;
+            }
+
+            advance(6);
+        });
+}
+
+/* ÉPREUVE IV — PACTVM AETERNVM */
+
+function renderPact() {
+
+    const destination = legalCases
+        .map(item => item.letter)
+        .join("");
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>IVDICIVM PERFECTVM</h2>
+
+            <div class="scoreboard">
+                Publicistes : 1 — Privatistes : 1
+            </div>
+
+            <p style="text-align:center;color:#8dbb86">
+                Félicitations, Madame la future juge des enfants.
+            </p>
+
+            <p>Les lettres des huit dossiers révèlent
+            votre prochaine destination :</p>
+
+            <div class="destination">
+                ${destination}
+            </div>
+
+            <article class="document">
+
+                <h3>PACTVM AETERNVM</h3>
+
+                <p>Mais le dernier témoignage ne repose
+                pas à la vue de tous.</p>
+
+                <p>Il demeure plié et scellé parmi
+                les paroles des Écritures, là où deux
+                amis se jurèrent fidélité devant Dieu.</p>
+
+                <p>Cherche le premier livre de Samuel,
+                au chapitre vingt, dans les dernières
+                paroles que Jonathan adresse à David
+                avant leur séparation.</p>
+
+                <p>Là repose la mémoire de notre
+                propre engagement.</p>
+
+                <p><strong>Pacta sunt servanda.</strong></p>
+
+            </article>
+
+            <p>Retrouve ce témoignage et inscris
+            sa clef dans les archives centrales
+            de Stéphanos.</p>
+
+            <p style="text-align:center">
+                <i>Sapientia et fidelitas.</i>
+            </p>
+
+        </section>
+    `;
+}
+
+/* MOTEUR */
+
+function render() {
+
+    renderProgress();
+
+    switch (stage) {
+
+        case 0:
+            renderPIX();
+            break;
+
+        case 1:
+            renderCertificate();
+            break;
+
+        case 2:
+            renderBadinter();
+            break;
+
+        case 3:
+            renderConstitution();
+            break;
+
+        case 4:
+            renderLegalDuel();
+            break;
+
+        case 5:
+            renderChildJudge();
+            break;
+
+        case 6:
+            renderPact();
+            break;
+    }
+}
+
+function resetCharlotte() {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+}
+
+render();
+
+</script>
+
+</body>
+</html>

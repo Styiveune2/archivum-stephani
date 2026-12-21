@@ -1,0 +1,940 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Memoria Concordiae — Archivum Stephani</title>
+
+    <link rel="icon" href="../../assets/sceaux/armoiries.png">
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #100d13;
+            color: #e8dfd0;
+        }
+
+        .mission-container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 20px 15px 40px;
+        }
+
+        .mission-header {
+            text-align: center;
+            padding: 25px 0;
+            border-bottom: 1px solid #59452e;
+        }
+
+        .mission-header img {
+            width: 85px;
+        }
+
+        .mission-header h1 {
+            font-size: 1.6rem;
+            color: #ead09a;
+        }
+
+        .mission-panel {
+            background: #1b151f;
+            border: 1px solid #59452e;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .mission-panel h2 {
+            color: #ead09a;
+            text-align: center;
+        }
+
+        .mission-panel button {
+            cursor: pointer;
+        }
+
+        .mission-panel input[type="text"] {
+            width: 100%;
+            box-sizing: border-box;
+            margin: 12px 0;
+            padding: 12px;
+        }
+
+        .full-button {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .step-dot {
+            width: 13px;
+            height: 13px;
+            transform: rotate(45deg);
+            background: #39313e;
+            border: 1px solid #59452e;
+        }
+
+        .step-dot.active {
+            background: #ae72df;
+            box-shadow: 0 0 12px #ae72df;
+        }
+
+        .step-dot.finished {
+            background: #c9a45c;
+        }
+
+        .feedback {
+            text-align: center;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .feedback.error {
+            color: #d78a8a;
+        }
+
+        .feedback.success {
+            color: #8dbb86;
+        }
+
+        .party-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            margin: 10px 0;
+            background: #211b26;
+            border: 1px solid #59452e;
+            border-left: 5px solid var(--party-color);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .party-card.selected {
+            background: #35263e;
+            border-color: #c9a45c;
+            border-left-color: var(--party-color);
+        }
+
+        .party-card input {
+            width: 18px;
+            height: 18px;
+            accent-color: #c9a45c;
+            flex-shrink: 0;
+        }
+
+        .party-description {
+            flex: 1;
+        }
+
+        .party-description strong {
+            color: #ead09a;
+        }
+
+        .party-description p {
+            font-size: 0.85rem;
+            margin: 5px 0;
+        }
+
+        .party-seats {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .hemicycle {
+            width: 100%;
+            max-width: 450px;
+            display: block;
+            margin: 15px auto;
+        }
+
+        .coalition-total {
+            text-align: center;
+            font-size: 2rem;
+            color: #ead09a;
+            margin: 15px 0;
+        }
+
+        .coalition-bar {
+            height: 20px;
+            background: #39313e;
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            border-radius: 3px;
+        }
+
+        .majority-marker {
+            position: absolute;
+            left: 51%;
+            height: 100%;
+            border-left: 2px dashed white;
+            z-index: 2;
+        }
+
+        .coalition-segment {
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .majority-label {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9c909e;
+        }
+
+        .imperial-transmission {
+            border: 1px solid #713535;
+            background: #201417;
+            padding: 18px;
+            margin: 20px 0;
+        }
+
+        .imperial-transmission h3 {
+            color: #d78a8a;
+            text-align: center;
+        }
+
+        .jadus-portrait {
+            width: 130px;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            margin: 10px auto;
+            border: 1px solid #713535;
+        }
+
+        .npc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .npc-card {
+            background: #211b26;
+            border: 2px solid #59452e;
+            border-radius: 4px;
+            padding: 6px;
+            text-align: center;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        .npc-card.selected {
+            border-color: #ae72df;
+            background: #392747;
+            box-shadow: 0 0 10px #ae72df55;
+        }
+
+        .npc-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .npc-number {
+            font-size: 0.7rem;
+            color: #9c909e;
+            margin: 5px 0;
+        }
+
+        .npc-letter {
+            font-size: 1.5rem;
+            color: #ead09a;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .selection-count {
+            text-align: center;
+            color: #9c909e;
+        }
+
+        .destination {
+            text-align: center;
+            font-size: 2.2rem;
+            letter-spacing: 5px;
+            color: #ead09a;
+            margin: 30px 0;
+            text-shadow: 0 0 15px #c9a45c66;
+        }
+
+        .mission-complete {
+            text-align: center;
+            color: #8dbb86;
+        }
+
+        .mission-footer {
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #9c909e;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="mission-container">
+
+    <header class="mission-header">
+        <img src="../../assets/sceaux/armoiries.png" alt="Armoiries">
+        <p class="muted">ARCHIVES PRIVÉES</p>
+        <h1>ARCHIVVM STEPHANI</h1>
+        <p>Fragmentvm II — Memoria Concordiae</p>
+    </header>
+
+    <div id="progress" class="progress-steps"></div>
+
+    <main id="mission-content"></main>
+
+    <footer class="mission-footer">
+        SUB SIGILLO STEPHANI · MMXXVI
+    </footer>
+
+</div>
+
+<script>
+const STORAGE_KEY = "simon-concordiae-v1";
+
+let stage = Number(localStorage.getItem(STORAGE_KEY) || 0);
+
+if (!Number.isInteger(stage) || stage < 0 || stage > 3) {
+    stage = 0;
+}
+
+const content = document.getElementById("mission-content");
+
+const parties = [
+    {
+        name: "Alliance sociale",
+        abbreviation: "AS",
+        seats: 28,
+        color: "#d44e4e",
+        economy: "Renforcement des services publics.",
+        regime: "Monarchie parlementaire"
+    },
+    {
+        name: "Union écologique",
+        abbreviation: "UE",
+        seats: 18,
+        color: "#65a66a",
+        economy: "Investissements dans la transition écologique.",
+        regime: "Monarchie parlementaire"
+    },
+    {
+        name: "Parti réformiste",
+        abbreviation: "PR",
+        seats: 12,
+        color: "#d18b36",
+        economy: "Simplification fiscale et administrative.",
+        regime: "Monarchie exécutive"
+    },
+    {
+        name: "Forum démocratique",
+        abbreviation: "FD",
+        seats: 24,
+        color: "#6a9cdb",
+        economy: "Économie sociale de marché.",
+        regime: "Monarchie parlementaire"
+    },
+    {
+        name: "Union conservatrice",
+        abbreviation: "UC",
+        seats: 18,
+        color: "#344d89",
+        economy: "Réduction des dépenses publiques.",
+        regime: "Monarchie exécutive"
+    }
+];
+
+const npcLetters = [
+    "G", "T", "R", "E", "S", "N",
+    "O", "I", "E", "A", "R", "U"
+];
+
+const baldNPCs = [0, 2, 3, 5, 7, 8, 10];
+
+let selectedParties = new Set();
+let selectedNPCs = new Set();
+
+function advance(nextStage) {
+    stage = nextStage;
+    localStorage.setItem(STORAGE_KEY, String(stage));
+    render();
+    window.scrollTo(0, 0);
+}
+
+function renderProgress() {
+    document.getElementById("progress").innerHTML =
+        [0, 1, 2, 3].map(i => `
+            <span class="step-dot
+                ${i === stage ? "active" : ""}
+                ${i < stage ? "finished" : ""}">
+            </span>
+        `).join("");
+}
+
+function feedback(message, success = false) {
+    const element = document.getElementById("feedback");
+    element.textContent = message;
+    element.className =
+        "feedback " + (success ? "success" : "error");
+}
+
+/* ÉPREUVE I — CONCORDIA SCRIPTURARUM */
+
+function renderConcordia() {
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>CONCORDIA SCRIPTVRARVM</h2>
+
+            <p class="muted">
+                Dossier I — Archives théologiques
+            </p>
+
+            <p>Deux traditions, deux témoignages,
+            une même exhortation.</p>
+
+            <p>Le document dissimulé parmi les ouvrages
+            religieux de Stéphanos contient les informations
+            nécessaires à l'ouverture de ces archives.</p>
+
+            <form id="concordia-form">
+
+                <input type="text"
+                    name="code"
+                    placeholder="Inscrivez la clef..."
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required>
+
+                <button class="full-button" type="submit">
+                    Ouvrir les archives
+                </button>
+
+            </form>
+
+            <p id="feedback" class="feedback"
+                aria-live="polite"></p>
+
+        </section>
+    `;
+
+    document.getElementById("concordia-form")
+        .addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const answer = new FormData(event.target)
+                .get("code").replace(/\s/g, "");
+
+            if (answer === "137") {
+                advance(1);
+            } else {
+                feedback("ACCESSVS NEGATVS — Clef incorrecte.");
+            }
+        });
+}
+
+/* ÉPREUVE II — COMITIA */
+
+function renderHemicycle() {
+    const points = [];
+    const rows = [12, 16, 20, 24, 28];
+
+    rows.forEach((count, row) => {
+        for (let i = 0; i < count; i++) {
+
+            const angle =
+                Math.PI - (i + 0.5) / count * Math.PI;
+
+            const radius = 52 + row * 24;
+
+            points.push({
+                x: 170 + radius * Math.cos(angle),
+                y: 169 - radius * Math.sin(angle),
+                angle: angle
+            });
+        }
+    });
+
+    points.sort((a, b) => b.angle - a.angle);
+
+    const colors = parties.flatMap(party =>
+        Array(party.seats).fill(party.color)
+    );
+
+    return `
+        <svg class="hemicycle" viewBox="0 0 340 190"
+            aria-label="Hémicycle de 100 sièges">
+
+            ${points.map((point, index) => `
+                <circle cx="${point.x}"
+                    cy="${point.y}"
+                    r="5.6"
+                    fill="${colors[index]}"/>
+            `).join("")}
+
+            <text x="170" y="146"
+                fill="#ead09a"
+                text-anchor="middle"
+                font-size="28"
+                font-weight="bold">100</text>
+
+            <text x="170" y="162"
+                fill="#9c909e"
+                text-anchor="middle"
+                font-size="10">SIÈGES</text>
+
+        </svg>
+    `;
+}
+
+function renderComitia() {
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>COMITIA</h2>
+
+            <p class="muted">
+                Dossier II — Crisis parlamentaria
+            </p>
+
+            <article class="document">
+
+                <h3>ROYAUME DE CONCORDIA</h3>
+
+                <p>Les élections législatives viennent
+                de s'achever.</p>
+
+                <p>Aucun parti ne dispose de la majorité
+                absolue. Sa Majesté le Roi vous charge
+                de négocier la formation d'un gouvernement
+                de coalition.</p>
+
+                <p>Votre mission consiste à former un
+                gouvernement capable d'obtenir la confiance
+                du Parlement sans renoncer aux engagements
+                institutionnels de ses membres.</p>
+
+                <p><i>Concordia res parvae crescunt.</i></p>
+
+            </article>
+
+            <h3 style="text-align:center">
+                Résultats des élections
+            </h3>
+
+            ${renderHemicycle()}
+
+            <p style="text-align:center">
+                Majorité absolue : <strong>51 sièges</strong>
+            </p>
+
+            <h3>Conditions de formation</h3>
+
+            <ol>
+                <li>Disposer de la majorité absolue.</li>
+                <li>Réunir exactement deux partis.</li>
+                <li>Défendre le même régime institutionnel.</li>
+            </ol>
+
+            <h3>Programmes politiques</h3>
+
+            ${parties.map((party, index) => `
+                <label class="party-card"
+                    style="--party-color:${party.color}"
+                    id="party-${index}">
+
+                    <input type="checkbox"
+                        data-party="${index}">
+
+                    <div class="party-description">
+
+                        <strong>${party.name}
+                            (${party.abbreviation})</strong>
+
+                        <p>${party.economy}</p>
+                        <p>${party.regime}</p>
+
+                    </div>
+
+                    <span class="party-seats">
+                        ${party.seats}
+                    </span>
+
+                </label>
+            `).join("")}
+
+            <div id="coalition-total" class="coalition-total">
+                0 / 100
+            </div>
+
+            <div id="coalition-bar" class="coalition-bar">
+                <div class="majority-marker"></div>
+            </div>
+
+            <p class="majority-label">
+                Seuil de majorité : 51 sièges
+            </p>
+
+            <button id="submit-coalition" class="full-button">
+                Soumettre la coalition au Roi
+            </button>
+
+            <p id="feedback" class="feedback"
+                aria-live="polite"></p>
+
+        </section>
+    `;
+
+    document.querySelectorAll("[data-party]")
+        .forEach(input => {
+
+            input.addEventListener("change", () => {
+
+                const index = Number(input.dataset.party);
+
+                if (input.checked) {
+                    selectedParties.add(index);
+                } else {
+                    selectedParties.delete(index);
+                }
+
+                document.getElementById("party-" + index)
+                    .classList.toggle("selected", input.checked);
+
+                updateCoalition();
+                document.getElementById("feedback")
+                    .textContent = "";
+            });
+        });
+
+    document.getElementById("submit-coalition")
+        .addEventListener("click", validateCoalition);
+}
+
+function updateCoalition() {
+
+    const selected = [...selectedParties]
+        .map(index => parties[index]);
+
+    const total = selected.reduce(
+        (sum, party) => sum + party.seats, 0
+    );
+
+    const counter = document.getElementById("coalition-total");
+
+    counter.textContent = total + " / 100";
+    counter.style.color = total >= 51 ? "#8dbb86" : "#ead09a";
+
+    document.getElementById("coalition-bar").innerHTML = `
+        <div class="majority-marker"></div>
+
+        ${selected.map(party => `
+            <div class="coalition-segment"
+                style="width:${party.seats}%;
+                       background:${party.color}">
+            </div>
+        `).join("")}
+    `;
+}
+
+function validateCoalition() {
+
+    const selected = [...selectedParties]
+        .map(index => parties[index]);
+
+    const total = selected.reduce(
+        (sum, party) => sum + party.seats, 0
+    );
+
+    if (selected.length !== 2) {
+        feedback("La coalition doit comprendre exactement deux partis.");
+        return;
+    }
+
+    if (total < 51) {
+        feedback("La majorité absolue n'est pas atteinte.");
+        return;
+    }
+
+    if (selected[0].regime !== selected[1].regime) {
+        feedback("Les programmes institutionnels sont incompatibles.");
+        return;
+    }
+
+    feedback(
+        "Sa Majesté approuve votre coalition. " +
+        "Le gouvernement obtient la confiance de " +
+        total + " députés.",
+        true
+    );
+
+    const button = document.getElementById("submit-coalition");
+
+    button.textContent = "Accéder à la transmission secrète";
+    button.onclick = () => advance(2);
+
+    button.removeEventListener("click", validateCoalition);
+
+    document.querySelectorAll("[data-party]")
+        .forEach(input => input.disabled = true);
+}
+
+/* ÉPREUVE III — OPÉRATION CALVITIE */
+
+function renderCalvitie() {
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>OPÉRATION CALVITIE</h2>
+
+            <p class="muted">
+                Dossier III — SECRET IMPÉRIAL
+            </p>
+
+            <article class="imperial-transmission">
+
+                <img class="jadus-portrait"
+                    src="../../assets/images/simon/jadus.jpg"
+                    alt="Dark Jadus">
+
+                <h3>SERVICES DE RENSEIGNEMENT IMPÉRIAUX</h3>
+
+                <p><strong>Expéditeur :</strong> Dark Jadus</p>
+                <p><strong>Destinataire :</strong> Agent Simon</p>
+
+                <p>Agent,</p>
+
+                <p>Une anomalie statistique particulièrement
+                préoccupante a été détectée au sein de la
+                population galactique.</p>
+
+                <p>La proportion d'individus dépourvus de
+                cheveux dépasse désormais toutes les
+                prévisions des services de renseignement.</p>
+
+                <p>Douze dossiers vous ont été transmis.
+                Sept d'entre eux correspondent aux individus
+                recherchés.</p>
+
+                <p>Identifiez-les et relevez leurs lettres
+                d'accréditation dans l'ordre numérique
+                des dossiers.</p>
+
+                <p>Vous obtiendrez les coordonnées de
+                votre prochaine mission.</p>
+
+                <p>Les crédits éventuellement découverts
+                au cours de cette opération pourront
+                être conservés.</p>
+
+                <p>Ne me décevez pas.</p>
+
+                <p><strong>DARK JADUS</strong></p>
+
+            </article>
+
+            <div class="npc-grid">
+
+                ${npcLetters.map((letter, index) => {
+
+                    const number = String(index + 1)
+                        .padStart(2, "0");
+
+                    return `
+                        <button type="button"
+                            class="npc-card"
+                            data-npc="${index}"
+                            aria-pressed="false">
+
+                            <p class="npc-number">
+                                DOSSIER ${number}
+                            </p>
+
+                            <img
+                                src="../../assets/images/simon/pnj${number}.jpg"
+                                alt="Portrait du dossier ${number}">
+
+                            <p class="npc-letter">${letter}</p>
+
+                        </button>
+                    `;
+                }).join("")}
+
+            </div>
+
+            <p id="selection-count" class="selection-count">
+                0 / 7 individus sélectionnés
+            </p>
+
+            <button id="submit-npcs" class="full-button">
+                Transmettre les dossiers
+            </button>
+
+            <p id="feedback" class="feedback"
+                aria-live="polite"></p>
+
+        </section>
+    `;
+
+    document.querySelectorAll("[data-npc]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const index = Number(button.dataset.npc);
+
+                if (selectedNPCs.has(index)) {
+                    selectedNPCs.delete(index);
+                } else {
+                    selectedNPCs.add(index);
+                }
+
+                const selected = selectedNPCs.has(index);
+
+                button.classList.toggle("selected", selected);
+                button.setAttribute("aria-pressed", selected);
+
+                document.getElementById("selection-count")
+                    .textContent = selectedNPCs.size +
+                    " / 7 individus sélectionnés";
+
+                document.getElementById("feedback")
+                    .textContent = "";
+            });
+        });
+
+    document.getElementById("submit-npcs")
+        .addEventListener("click", validateNPCs);
+}
+
+function validateNPCs() {
+
+    if (selectedNPCs.size !== 7) {
+        feedback("Sept individus doivent être identifiés.");
+        return;
+    }
+
+    const correct = baldNPCs.every(
+        index => selectedNPCs.has(index)
+    );
+
+    if (!correct) {
+        feedback(
+            "Identification incorrecte. " +
+            "Les services impériaux exigent davantage de rigueur."
+        );
+        return;
+    }
+
+    advance(3);
+}
+
+/* TRANSMISSION FINALE */
+
+function renderDestination() {
+
+    const destination = baldNPCs
+        .map(index => npcLetters[index])
+        .join("");
+
+    content.innerHTML = `
+        <section class="mission-panel">
+
+            <h2>MISSIO CONFIRMATA</h2>
+
+            <p class="mission-complete">
+                IDENTIFICATION CONFIRMÉE
+            </p>
+
+            <article class="imperial-transmission">
+
+                <img class="jadus-portrait"
+                    src="../../assets/images/simon/jadus.jpg"
+                    alt="Dark Jadus">
+
+                <p>Excellent travail, Agent.</p>
+
+                <p>Les individus recherchés ont été
+                correctement identifiés.</p>
+
+                <p>Leurs lettres d'accréditation révèlent
+                les coordonnées de votre prochaine mission.</p>
+
+                <div class="destination">
+                    ${destination}
+                </div>
+
+                <p>Un rapport confidentiel vous y attend.</p>
+
+                <p>Récupérez-le et calculez le montant
+                de votre rémunération.</p>
+
+                <p>Inscrivez ensuite votre résultat
+                dans les archives centrales de Stéphanos.</p>
+
+                <p><strong>DARK JADUS</strong></p>
+
+            </article>
+
+            <p style="text-align:center">
+                <i>In concordia, veritas.</i>
+            </p>
+
+        </section>
+    `;
+}
+
+/* MOTEUR */
+
+function render() {
+
+    renderProgress();
+
+    switch (stage) {
+        case 0:
+            renderConcordia();
+            break;
+
+        case 1:
+            renderComitia();
+            break;
+
+        case 2:
+            renderCalvitie();
+            break;
+
+        case 3:
+            renderDestination();
+            break;
+    }
+}
+
+function resetSimon() {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
